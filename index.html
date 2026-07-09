@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--
+  ============================================================
+  Home Archive by Storitellah
+  Version 1.0.0
+  ------------------------------------------------------------
+  A single-file, local-first family archive tool.
+  - No server. No login. No tracking. No analytics.
+  - All data stays on this device (IndexedDB).
+  - Original files are NEVER edited, compressed or deleted.
+  - All changes are stored as metadata only (XML/JSON export).
+  ============================================================
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src blob: data:; media-src blob:; frame-src blob:; connect-src https://fonts.googleapis.com https://fonts.gstatic.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Home Archive by Storitellah</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzk3NDNlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGE1YmIwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMTUgMzAgTDMyIDE2IEw0OSAzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmJmM2U2IiBzdHJva2Utd2lkdGg9IjQuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMjAiIHk9IjMwIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIHJ4PSIzIiBmaWxsPSIjZmJmM2U2Ii8+PGxpbmUgeDE9IjIwIiB5MT0iMzkiIHgyPSI0NCIgeTI9IjM5IiBzdHJva2U9IiNjOTc0M2UiIHN0cm9rZS13aWR0aD0iMi42Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzNC42IiByPSIxLjciIGZpbGw9IiNjOTc0M2UiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjQzLjQiIHI9IjEuNyIgZmlsbD0iI2M5NzQzZSIvPjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYzk3NDNlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOGE1YmIwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMTUgMzAgTDMyIDE2IEw0OSAzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmJmM2U2IiBzdHJva2Utd2lkdGg9IjQuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHJlY3QgeD0iMjAiIHk9IjMwIiB3aWR0aD0iMjQiIGhlaWdodD0iMTgiIHJ4PSIzIiBmaWxsPSIjZmJmM2U2Ii8+PGxpbmUgeDE9IjIwIiB5MT0iMzkiIHgyPSI0NCIgeTI9IjM5IiBzdHJva2U9IiNjOTc0M2UiIHN0cm9rZS13aWR0aD0iMi42Ii8+PGNpcmNsZSBjeD0iMzIiIGN5PSIzNC42IiByPSIxLjciIGZpbGw9IiNjOTc0M2UiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjQzLjQiIHI9IjEuNyIgZmlsbD0iI2M5NzQzZSIvPjwvc3ZnPg==">
+<meta name="theme-color" content="#c9743e">
+<!-- Google Fonts: loaded once online, app remains fully usable offline via fallback stacks -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ============ Design tokens ============ */
+:root{
+  --font-display:"Fraunces","Iowan Old Style",Georgia,serif;
+  --font-ui:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-story:"Libre Baskerville",Georgia,"Times New Roman",serif;
+
+  --bg0:oklch(0.97 0.015 85);
+  --bg-grad:radial-gradient(1200px 800px at 8% -10%, oklch(0.93 0.045 65 / .9), transparent 60%),
+            radial-gradient(1000px 700px at 105% 15%, oklch(0.92 0.04 300 / .55), transparent 55%),
+            radial-gradient(900px 900px at 50% 115%, oklch(0.92 0.045 180 / .5), transparent 60%),
+            linear-gradient(180deg, oklch(0.975 0.012 85), oklch(0.955 0.018 75));
+  --glass:oklch(1 0 0 / .55);
+  --glass-strong:oklch(1 0 0 / .72);
+  --glass-border:oklch(1 0 0 / .65);
+  --ink:oklch(0.27 0.03 60);
+  --ink-soft:oklch(0.45 0.025 60);
+  --ink-faint:oklch(0.58 0.02 60);
+  --accent:oklch(0.58 0.13 55);
+  --accent2:oklch(0.58 0.13 300);
+  --accent-soft:oklch(0.58 0.13 55 / .14);
+  --ok:oklch(0.6 0.13 155);
+  --warn:oklch(0.65 0.14 75);
+  --bad:oklch(0.55 0.16 25);
+  --shadow:0 10px 30px oklch(0.4 0.05 60 / .12), 0 2px 8px oklch(0.4 0.05 60 / .08);
+  --radius:18px;
+  --radius-sm:11px;
+}
+[data-theme="dark"]{
+  --bg0:oklch(0.21 0.025 300);
+  --bg-grad:radial-gradient(1200px 800px at 8% -10%, oklch(0.32 0.06 55 / .5), transparent 60%),
+            radial-gradient(1000px 700px at 105% 15%, oklch(0.3 0.07 300 / .55), transparent 55%),
+            radial-gradient(900px 900px at 50% 115%, oklch(0.28 0.05 180 / .45), transparent 60%),
+            linear-gradient(180deg, oklch(0.22 0.03 290), oklch(0.19 0.025 310));
+  --glass:oklch(0.3 0.03 290 / .5);
+  --glass-strong:oklch(0.32 0.035 290 / .72);
+  --glass-border:oklch(1 0 0 / .14);
+  --ink:oklch(0.93 0.015 85);
+  --ink-soft:oklch(0.78 0.02 85);
+  --ink-faint:oklch(0.63 0.02 85);
+  --accent:oklch(0.75 0.12 65);
+  --accent2:oklch(0.75 0.12 310);
+  --accent-soft:oklch(0.75 0.12 65 / .17);
+  --shadow:0 10px 30px oklch(0 0 0 / .4), 0 2px 8px oklch(0 0 0 / .3);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-ui); color:var(--ink);
+  background:var(--bg0); background-image:var(--bg-grad);
+  background-attachment:fixed; min-height:100vh;
+  -webkit-font-smoothing:antialiased; font-size:15px; line-height:1.5;
+}
+a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:2px}
+a:hover{color:var(--accent2)}
+button{font-family:var(--font-ui)}
+h1,h2,h3{font-family:var(--font-display); font-weight:600; margin:0; letter-spacing:-0.01em}
+::selection{background:var(--accent-soft)}
+
+/* ============ App shell ============ */
+#app{display:grid; grid-template-columns:236px 1fr; grid-template-rows:64px 1fr; height:100vh; height:100dvh}
+header#topbar{
+  grid-column:1/3; display:flex; align-items:center; gap:14px; padding:0 18px;
+  background:var(--glass-strong); backdrop-filter:blur(22px) saturate(1.4); -webkit-backdrop-filter:blur(22px) saturate(1.4);
+  border-bottom:1px solid var(--glass-border); z-index:40; position:relative;
+}
+#brand{display:flex; align-items:baseline; gap:9px; white-space:nowrap}
+#brand .logo{font-family:var(--font-display); font-size:21px; font-weight:700}
+#brand .by{font-size:12px; color:var(--ink-soft)}
+#searchwrap{flex:1; max-width:520px; position:relative}
+#search{
+  width:100%; padding:9px 14px 9px 36px; border-radius:999px; border:1px solid var(--glass-border);
+  background:var(--glass); color:var(--ink); font:inherit; outline:none;
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+}
+#search:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+#searchwrap .sicon{position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--ink-faint); pointer-events:none}
+#topactions{margin-left:auto; display:flex; gap:9px; align-items:center}
+
+nav#sidebar{
+  grid-row:2; overflow-y:auto; padding:14px 10px 20px; display:flex; flex-direction:column; gap:2px;
+  background:var(--glass); backdrop-filter:blur(22px) saturate(1.4); -webkit-backdrop-filter:blur(22px) saturate(1.4);
+  border-right:1px solid var(--glass-border);
+}
+nav#sidebar .navgroup{font-size:10.5px; text-transform:uppercase; letter-spacing:.12em; color:var(--ink-faint); padding:14px 12px 5px}
+.navbtn{
+  display:flex; align-items:center; gap:10px; padding:8px 12px; border:0; background:none; color:var(--ink-soft);
+  border-radius:var(--radius-sm); font-size:14px; cursor:pointer; text-align:left; width:100%; min-height:38px;
+}
+.navbtn svg{flex:none; opacity:.75}
+.navbtn:hover{background:var(--accent-soft); color:var(--ink)}
+.navbtn.active{background:var(--glass-strong); color:var(--ink); font-weight:600; box-shadow:var(--shadow)}
+.navbtn .cnt{margin-left:auto; font-size:11.5px; color:var(--ink-faint); font-variant-numeric:tabular-nums}
+
+main#main{grid-row:2; overflow-y:auto; padding:22px clamp(14px,3vw,34px) 90px; position:relative}
+.tabtitle{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin:2px 0 18px}
+.tabtitle h1{font-size:30px}
+.tabtitle .sub{color:var(--ink-soft); font-size:13.5px}
+.tabtitle .spacer{flex:1}
+
+/* ============ Components ============ */
+.panel{
+  background:var(--glass); border:1px solid var(--glass-border); border-radius:var(--radius);
+  backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3);
+  box-shadow:var(--shadow); padding:18px;
+}
+.panel h2{font-size:18px; margin-bottom:10px}
+.panel h3{font-size:15px; margin-bottom:6px}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 16px; min-height:38px;
+  border-radius:999px; border:1px solid var(--glass-border); background:var(--glass-strong); color:var(--ink);
+  font-size:13.5px; font-weight:500; cursor:pointer; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover{transform:translateY(-1px); box-shadow:var(--shadow)}
+.btn:active{transform:translateY(0)}
+.btn:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2)); color:oklch(0.99 0.005 85); border-color:transparent}
+.btn.danger{color:var(--bad); border-color:var(--bad)}
+.btn.small{padding:5px 11px; min-height:30px; font-size:12.5px}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+.btn.ghost{background:transparent}
+input[type=text],input[type=search],input[type=date],input[type=time],input[type=email],input[type=password],input[type=number],select,textarea{
+  font:inherit; color:var(--ink); background:var(--glass-strong); border:1px solid var(--glass-border);
+  border-radius:var(--radius-sm); padding:8px 11px; outline:none; max-width:100%;
+}
+input:focus-visible,select:focus-visible,textarea:focus-visible{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft)}
+textarea{width:100%; min-height:74px; resize:vertical; font-family:var(--font-story); line-height:1.65}
+label.f{display:block; font-size:12px; font-weight:600; color:var(--ink-soft); margin:10px 0 4px}
+.chip{
+  display:inline-flex; align-items:center; gap:5px; padding:3px 10px; border-radius:999px; font-size:12px;
+  background:var(--accent-soft); color:var(--ink); border:1px solid transparent;
+}
+.chip button{border:0; background:none; cursor:pointer; color:var(--ink-faint); padding:0 0 0 2px; font-size:13px}
+.chip button:hover{color:var(--bad)}
+.pill-ok{color:var(--ok)} .pill-warn{color:var(--warn)} .pill-bad{color:var(--bad)}
+.dot{display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:1px}
+.dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)} .dot.off{background:var(--ink-faint)}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px}
+.statrow{display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px}
+.stat{padding:14px 16px; border-radius:var(--radius-sm); background:var(--glass-strong); border:1px solid var(--glass-border)}
+.stat .n{font-family:var(--font-display); font-size:26px; font-weight:700; line-height:1.1}
+.stat .l{font-size:12px; color:var(--ink-soft); margin-top:2px}
+.empty{
+  text-align:center; padding:44px 20px; color:var(--ink-soft); border:1.5px dashed var(--glass-border);
+  border-radius:var(--radius); font-size:14px;
+}
+.empty .big{font-family:var(--font-display); font-size:19px; color:var(--ink); margin-bottom:6px}
+.rowlist{display:flex; flex-direction:column; gap:6px}
+.rowitem{display:flex; align-items:center; gap:11px; padding:9px 12px; border-radius:var(--radius-sm); background:var(--glass-strong); border:1px solid var(--glass-border)}
+.rowitem:hover{border-color:var(--accent)}
+.muted{color:var(--ink-soft); font-size:12.5px}
+.tiny{font-size:11.5px; color:var(--ink-faint)}
+hr.sep{border:0; border-top:1px solid var(--glass-border); margin:14px 0}
+details.acc{border:1px solid var(--glass-border); border-radius:var(--radius-sm); padding:0 14px; margin-bottom:8px; background:var(--glass-strong)}
+details.acc summary{cursor:pointer; padding:11px 0; font-weight:600; font-size:14px; list-style-position:inside}
+details.acc[open]{padding-bottom:12px}
+details.acc p, details.acc li{font-size:13.5px; color:var(--ink-soft)}
+kbd{font-family:var(--font-ui); font-size:11px; background:var(--glass-strong); border:1px solid var(--glass-border); border-radius:5px; padding:1px 6px}
+
+/* ============ Photo grid ============ */
+#gridwrap{position:relative; overflow:visible}
+.cardgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:12px}
+.fcard{
+  position:relative; border-radius:var(--radius-sm); overflow:hidden; background:var(--glass-strong);
+  border:1px solid var(--glass-border); cursor:pointer; aspect-ratio:1; user-select:none;
+}
+.fcard img{width:100%; height:100%; object-fit:cover; display:block; background:oklch(0.5 0.02 60/.15)}
+.fcard .ph{width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:var(--ink-soft); font-size:11px; padding:8px; text-align:center; word-break:break-word}
+.fcard .cap{
+  position:absolute; left:0; right:0; bottom:0; padding:18px 9px 7px; font-size:11px; color:#fff;
+  background:linear-gradient(transparent, rgba(0,0,0,.62)); opacity:0; transition:opacity .15s; pointer-events:none;
+}
+.fcard:hover .cap{opacity:1}
+.fcard .sel{
+  position:absolute; top:7px; left:7px; width:22px; height:22px; border-radius:50%; border:2px solid #fff;
+  background:rgba(0,0,0,.3); display:none; align-items:center; justify-content:center; color:#fff; font-size:13px;
+}
+body.selecting .fcard .sel{display:flex}
+.fcard.selected{outline:3px solid var(--accent); outline-offset:-3px}
+.fcard.selected .sel{background:var(--accent); display:flex}
+.fcard .badge{position:absolute; top:7px; right:7px; font-size:10px; background:rgba(0,0,0,.5); color:#fff; padding:2px 7px; border-radius:999px}
+#selbar{
+  position:fixed; bottom:16px; left:50%; transform:translateX(-50%) translateY(90px); transition:transform .2s ease;
+  display:flex; gap:8px; align-items:center; padding:10px 14px; border-radius:999px; z-index:60;
+  background:var(--glass-strong); border:1px solid var(--glass-border); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+  box-shadow:var(--shadow); flex-wrap:wrap; justify-content:center; max-width:96vw;
+}
+#selbar.show{transform:translateX(-50%) translateY(0)}
+
+/* ============ Timeline ============ */
+.tl-year{font-family:var(--font-display); font-size:24px; font-weight:700; margin:26px 0 4px}
+.tl-month{font-size:13px; font-weight:600; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.08em; margin:14px 0 8px; padding-left:14px; border-left:3px solid var(--accent)}
+
+/* ============ Calendar ============ */
+.calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px}
+.calgrid .dow{text-align:center; font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.08em; padding:4px 0}
+.calday{
+  min-height:74px; border-radius:var(--radius-sm); border:1px solid var(--glass-border); background:var(--glass-strong);
+  padding:6px 8px; font-size:12px; cursor:pointer; position:relative;
+}
+.calday:hover{border-color:var(--accent)}
+.calday.out{opacity:.35}
+.calday .d{font-weight:600}
+.calday .memdots{display:flex; gap:3px; flex-wrap:wrap; margin-top:5px}
+.calday .memdots i{width:7px; height:7px; border-radius:50%; background:var(--accent)}
+.calday .cnt2{position:absolute; bottom:5px; right:8px; font-size:10.5px; color:var(--ink-faint)}
+.calday.today{outline:2px solid var(--accent); outline-offset:-2px}
+.yeargrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+.minimonth{padding:10px; border-radius:var(--radius-sm); background:var(--glass-strong); border:1px solid var(--glass-border); cursor:pointer; text-align:center}
+.minimonth:hover{border-color:var(--accent)}
+.minimonth .mm{font-family:var(--font-display); font-weight:600}
+.minimonth .mc{font-size:12px; color:var(--ink-soft)}
+
+/* ============ People / locations ============ */
+.personcard{display:flex; gap:12px; align-items:center; padding:13px; border-radius:var(--radius-sm); background:var(--glass-strong); border:1px solid var(--glass-border); cursor:pointer}
+.personcard:hover{border-color:var(--accent)}
+.avatar{width:46px; height:46px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:700; font-size:17px; color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--accent2)); overflow:hidden}
+.avatar img{width:100%; height:100%; object-fit:cover}
+
+/* ============ Modal / lightbox ============ */
+.modal-back{
+  position:fixed; inset:0; background:oklch(0.15 0.02 300/.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  z-index:100; display:flex; align-items:center; justify-content:center; padding:18px;
+}
+.modal{
+  background:var(--glass-strong); backdrop-filter:blur(28px) saturate(1.4); -webkit-backdrop-filter:blur(28px) saturate(1.4);
+  border:1px solid var(--glass-border); border-radius:var(--radius); box-shadow:var(--shadow);
+  width:min(920px,100%); max-height:92vh; max-height:92dvh; overflow-y:auto; padding:22px;
+}
+.modal.narrow{width:min(560px,100%)}
+.modal.wide{width:min(1200px,100%)}
+.modal h2{font-size:21px; margin-bottom:12px}
+.modal .mclose{float:right; margin-left:10px}
+.detail-flex{display:flex; gap:20px; flex-wrap:wrap}
+.detail-media{flex:1 1 340px; min-width:260px}
+.detail-media img,.detail-media video{width:100%; border-radius:var(--radius-sm); max-height:56vh; object-fit:contain; background:oklch(0.2 0.02 300/.2)}
+.detail-media iframe{width:100%; height:56vh; border:1px solid var(--glass-border); border-radius:var(--radius-sm); background:#fff}
+.detail-side{flex:1 1 300px; min-width:260px}
+.metatable{width:100%; font-size:12.5px; border-collapse:collapse}
+.metatable td{padding:3.5px 6px 3.5px 0; vertical-align:top; word-break:break-word}
+.metatable td:first-child{color:var(--ink-faint); white-space:nowrap; width:110px}
+
+/* ============ Toast ============ */
+#toasts{position:fixed; top:74px; right:16px; z-index:200; display:flex; flex-direction:column; gap:8px; max-width:min(360px,90vw)}
+.toast{
+  padding:11px 15px; border-radius:var(--radius-sm); font-size:13.5px; box-shadow:var(--shadow);
+  background:var(--glass-strong); border:1px solid var(--glass-border); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  animation:toastin .25s ease;
+}
+.toast.warn{border-color:var(--warn)} .toast.bad{border-color:var(--bad)} .toast.ok{border-color:var(--ok)}
+@keyframes toastin{from{opacity:0; transform:translateX(20px)} to{opacity:1; transform:none}}
+
+/* ============ Dropzone ============ */
+#dropzone{
+  position:fixed; inset:0; z-index:300; display:none; align-items:center; justify-content:center;
+  background:var(--accent-soft); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  border:4px dashed var(--accent); font-family:var(--font-display); font-size:28px; color:var(--ink);
+}
+body.dragging #dropzone{display:flex}
+
+/* ============ Kill switch banner ============ */
+#killbanner{
+  display:none; grid-column:1/3; position:fixed; top:64px; left:0; right:0; z-index:80;
+  background:oklch(0.55 0.16 25 / .93); color:#fff; padding:10px 18px; font-size:13.5px; text-align:center;
+}
+body.lockdown #killbanner{display:block}
+body.lockdown .needs-safe{opacity:.4; pointer-events:none}
+
+/* ============ Story text ============ */
+.storytext{font-family:var(--font-story); font-size:15.5px; line-height:1.8; color:var(--ink)}
+.storytext em{color:var(--ink-soft)}
+
+/* ============ Zine studio ============ */
+#zine-editor{display:grid; grid-template-columns:210px 1fr; gap:16px; align-items:start}
+#zine-tray{max-height:70vh; overflow-y:auto; display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:10px}
+#zine-tray img{width:100%; aspect-ratio:1; object-fit:cover; border-radius:7px; cursor:grab; border:1px solid var(--glass-border)}
+.zine-spread{display:flex; justify-content:center; gap:0; margin:0 auto 18px; flex-wrap:wrap}
+.zine-page{
+  position:relative; background:#fff; box-shadow:var(--shadow); overflow:hidden; flex:none;
+  outline:1px solid oklch(0.7 0.01 60/.5);
+}
+[data-theme=dark] .zine-page{background:#f4f1ea}
+.zine-page .pgnum{position:absolute; bottom:4px; font-size:9px; color:#888; left:0; right:0; text-align:center; pointer-events:none}
+.zine-item{position:absolute; cursor:move; touch-action:none}
+.zine-item img{width:100%; height:100%; object-fit:cover; pointer-events:none; display:block}
+.zine-item .ztext{width:100%; height:100%; font-family:var(--font-story); color:#222; font-size:12px; overflow:hidden; padding:4px; line-height:1.5}
+.zine-item.zsel{outline:2px solid var(--accent)}
+.zine-item .rz{position:absolute; right:-6px; bottom:-6px; width:14px; height:14px; border-radius:50%; background:var(--accent); cursor:nwse-resize; display:none}
+.zine-item.zsel .rz{display:block}
+.zine-page.dragover{outline:3px dashed var(--accent)}
+
+/* ============ Print ============ */
+#print-area{display:none}
+@media print{
+  body{background:#fff !important}
+  body > #app, #toasts, #dropzone, #selbar, #killbanner, .modal-back{display:none !important}
+  #print-area{display:block !important; color:#000}
+  #print-area .pr-page{page-break-after:always; display:flex; flex-wrap:wrap; align-content:flex-start; gap:4mm; padding:2mm}
+  #print-area img{max-width:100%}
+  #print-area .pr-caption{font-family:Georgia,serif; font-size:10pt; margin-top:2mm; width:100%}
+  #print-area .zine-page{box-shadow:none; outline:none; page-break-after:always}
+}
+
+/* ============ Responsive / mobile ============ */
+#navtoggle{display:none}
+@media (max-width:840px){
+  #app{grid-template-columns:1fr; grid-template-rows:58px 1fr}
+  header#topbar{grid-column:1; padding:0 10px; gap:8px}
+  #brand .by{display:none}
+  #navtoggle{display:inline-flex}
+  nav#sidebar{
+    position:fixed; top:58px; left:0; bottom:0; width:min(78vw,280px); z-index:90; transform:translateX(-102%);
+    transition:transform .22s ease; background:var(--glass-strong); box-shadow:var(--shadow);
+  }
+  body.navopen nav#sidebar{transform:none}
+  main#main{grid-row:2; grid-column:1; padding:14px 12px 110px}
+  .cardgrid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:8px}
+  #zine-editor{grid-template-columns:1fr}
+  #zine-tray{max-height:150px; grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+  .tabtitle h1{font-size:23px}
+  #killbanner{top:58px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important; transition-duration:.01ms !important}
+}
+</style>
+</head>
+
+<body>
+<div id="dropzone" aria-hidden="true">Drop files to import into your archive</div>
+<div id="killbanner" role="alert">⚠ Safe Mode active — imports, exports, email and AI actions are paused. Your files are untouched. See the <b>Security</b> tab.</div>
+
+<div id="app">
+  <!-- ======== Top bar ======== -->
+  <header id="topbar">
+    <button class="btn small ghost" id="navtoggle" aria-label="Open navigation">☰</button>
+    <div id="brand">
+      <span class="logo">Home Archive</span>
+      <span class="by">by <a href="https://storitellah.com" target="_blank" rel="noopener noreferrer">Storitellah</a></span>
+    </div>
+    <div id="searchwrap">
+      <span class="sicon" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </span>
+      <input type="search" id="search" placeholder="Search names, people, places, notes, dates…" aria-label="Search archive" autocomplete="off">
+    </div>
+    <div id="topactions">
+      <button class="btn small ghost" id="themetoggle" aria-label="Toggle dark or light mode" title="Dark / light mode">◐</button>
+      <button class="btn primary needs-safe" id="importbtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0-12 4 4m-4-4-4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <span class="importlabel">Import</span>
+      </button>
+      <input type="file" id="fileinput" multiple hidden>
+    </div>
+  </header>
+
+  <!-- ======== Sidebar navigation ======== -->
+  <nav id="sidebar" aria-label="Main navigation"></nav>
+
+  <!-- ======== Main content: one section per tab, rendered by JS ======== -->
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<!-- Selection action bar -->
+<div id="selbar" role="toolbar" aria-label="Selection actions"></div>
+<!-- Toast notifications -->
+<div id="toasts" aria-live="polite"></div>
+<!-- Modal root -->
+<div id="modalroot"></div>
+<!-- Print output (only visible in print media) -->
+<div id="print-area" aria-hidden="true"></div>
+
+<script>
+/* ============================================================
+   Home Archive by Storitellah — application code
+   Part A: core helpers, security, storage, import pipeline
+   ============================================================ */
+'use strict';
+
+const APP = {
+  name: 'Home Archive by Storitellah',
+  version: '1.0.0',
+  xmlns: 'https://storitellah.com/home-archive/1.0'
+};
+
+/* ---------- Safe DOM helpers (no innerHTML for user content) ---------- */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+// h(): builds elements safely. All text goes through textContent — never innerHTML.
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'text') el.textContent = String(v);
+    else if (k === 'dataset') Object.assign(el.dataset, v);
+    else if (k === 'style' && typeof v === 'object') Object.assign(el.style, v);
+    else if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2), v);
+    else if (k === 'checked' || k === 'disabled' || k === 'selected' || k === 'value') el[k] = v;
+    else el.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const kid of kids.flat(9)) {
+    if (kid == null || kid === false) continue;
+    el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+const uid = () => 'id' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+const fmtBytes = n => !n && n !== 0 ? '—' : n < 1024 ? n + ' B' : n < 1048576 ? (n/1024).toFixed(1)+' KB' : n < 1073741824 ? (n/1048576).toFixed(1)+' MB' : (n/1073741824).toFixed(2)+' GB';
+const pad2 = n => String(n).padStart(2, '0');
+function fmtDate(ts, withTime) {
+  if (!ts) return 'No date';
+  const d = new Date(ts);
+  if (isNaN(d)) return 'No date';
+  const s = d.toLocaleDateString(undefined, { year:'numeric', month:'short', day:'numeric' });
+  return withTime ? s + ' ' + d.toLocaleTimeString(undefined, { hour:'2-digit', minute:'2-digit' }) : s;
+}
+function download(blob, name) {
+  const a = h('a', { href: URL.createObjectURL(blob), download: name });
+  document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+function toast(msg, kind, ms) {
+  const t = h('div', { class: 'toast ' + (kind || ''), role: 'status', text: msg });
+  $('#toasts').append(t);
+  setTimeout(() => t.remove(), ms || 4200);
+}
+// Strip anything that could become active content from user/imported strings.
+function cleanText(v, max) {
+  if (v == null) return '';
+  let s = String(v).slice(0, max || 4000);
+  if (/<\s*script|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html|on\w+\s*=|<\s*iframe|<\s*object|<\s*embed/i.test(s)) {
+    Security.suspicious('Suspicious content in text field was neutralised');
+    s = s.replace(/[<>]/g, '');
+  }
+  return s;
+}
+function xmlEsc(s){ return String(s??'').replace(/[<>&'"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;',"'":'&apos;','"':'&quot;'}[c])); }
+
+/* ---------- IndexedDB (metadata + private copies of files; originals on disk are never touched) ---------- */
+const DB = {
+  db: null,
+  open() {
+    return new Promise((res, rej) => {
+      const rq = indexedDB.open('homeArchiveStoritellah', 1);
+      rq.onupgradeneeded = e => {
+        const db = e.target.result;
+        for (const s of ['files','people','memories','zines','kv','log']) {
+          if (!db.objectStoreNames.contains(s)) db.createObjectStore(s, { keyPath: s === 'kv' ? 'k' : 'id' });
+        }
+      };
+      rq.onsuccess = e => { DB.db = e.target.result; res(); };
+      rq.onerror = () => rej(rq.error);
+    });
+  },
+  tx(store, mode, fn) {
+    return new Promise((res, rej) => {
+      try {
+        const tx = DB.db.transaction(store, mode || 'readonly');
+        const rq = fn(tx.objectStore(store));
+        tx.oncomplete = () => res(rq && rq.result);
+        tx.onerror = () => rej(tx.error);
+      } catch (e) { rej(e); }
+    });
+  },
+  put: (s, v) => DB.tx(s, 'readwrite', o => o.put(v)),
+  del: (s, k) => DB.tx(s, 'readwrite', o => o.delete(k)),
+  get: (s, k) => DB.tx(s, 'readonly', o => o.get(k)),
+  all: s => DB.tx(s, 'readonly', o => o.getAll()),
+  kvGet: async k => { const r = await DB.get('kv', k); return r ? r.v : undefined; },
+  kvSet: (k, v) => DB.put('kv', { k, v })
+};
+
+/* ---------- Global state ---------- */
+const S = {
+  files: [],       // metadata records; .blob & .preview are Blobs stored in IndexedDB
+  people: [],
+  memories: [],
+  zines: [],
+  settings: { theme:'light', archiveName:'Our Family Archive', bugEmail:'bugs@storitellah.com',
+              aiEndpoint:'', aiEnabled:false, encryptionOn:false, encSalt:null, encCheck:null,
+              renamePresets:[
+                '{YYYY}-{MM}-{DD}_{HH}-{mm}_{Person}_{Location}_{Orig}',
+                'Family_{Event}_{YYYY}-{MM}-{DD}_{Seq}',
+                '{Person}_{YYYY}_{Title}_{Seq}'
+              ],
+              backupHistory: [], lastSecurityCheck: null, changeCount: 0 },
+  tab: 'dashboard',
+  selection: new Set(),
+  urlCache: new Map(),      // fileId -> {preview, full}
+  encKey: null,             // in-memory CryptoKey when unlocked
+  query: '',
+  filters: {},
+  calendar: { view:'month', y:new Date().getFullYear(), m:new Date().getMonth() },
+  zineOpen: null, zineSel: null,
+  errorLog: []
+};
+const fileById = id => S.files.find(f => f.id === id);
+const personById = id => S.people.find(p => p.id === id);
+
+function urlFor(f, full) {
+  let c = S.urlCache.get(f.id);
+  if (!c) { c = {}; S.urlCache.set(f.id, c); }
+  const key = full ? 'full' : 'preview';
+  if (!c[key]) {
+    const blob = full ? f.blob : (f.preview || f.blob);
+    if (!blob) return null;
+    c[key] = URL.createObjectURL(blob);
+  }
+  return c[key];
+}
+
+/* ---------- Rate limiting ---------- */
+const RateLimit = {
+  buckets: {},
+  limits: { import:[300,60], export:[10,60], backup:[6,60], email:[8,60], rename:[4,60], ai:[10,60], zine:[8,60], print:[10,60] },
+  check(action) {
+    const lim = RateLimit.limits[action]; if (!lim) return true;
+    const now = Date.now();
+    const b = RateLimit.buckets[action] || (RateLimit.buckets[action] = []);
+    while (b.length && now - b[0] > lim[1]*1000) b.shift();
+    if (b.length >= lim[0]) {
+      toast(`Slow down — too many ${action} actions. Paused for a moment to protect your archive.`, 'warn', 6000);
+      return false;
+    }
+    b.push(now); return true;
+  }
+};
+
+/* ---------- Kill switch ---------- */
+const Security = {
+  errCount: 0, suspiciousCount: 0, lockdown: false,
+  async init() {
+    Security.lockdown = (await DB.kvGet('lockdown')) === true;
+    Security.applyLockdown();
+    window.addEventListener('error', e => Security.onError(e.message || 'Unknown error'));
+    window.addEventListener('unhandledrejection', e => Security.onError('Promise: ' + (e.reason && e.reason.message || e.reason)));
+  },
+  onError(msg) {
+    S.errorLog.push({ t: new Date().toISOString(), msg: String(msg).slice(0, 300) });
+    if (S.errorLog.length > 50) S.errorLog.shift();
+    if (++Security.errCount >= 12 && !Security.lockdown) Security.trigger('Repeated errors detected');
+  },
+  suspicious(why) {
+    S.errorLog.push({ t: new Date().toISOString(), msg: 'SECURITY: ' + why });
+    if (++Security.suspiciousCount >= 3 && !Security.lockdown) Security.trigger(why);
+    else toast('⚠ ' + why, 'warn', 6000);
+  },
+  trigger(why) {
+    Security.lockdown = true;
+    DB.kvSet('lockdown', true);
+    DB.kvSet('lockdownReason', why + ' — ' + new Date().toISOString());
+    Security.applyLockdown();
+    toast('Kill switch engaged: ' + why + '. Your files are safe and untouched.', 'bad', 9000);
+    render();
+  },
+  applyLockdown() { document.body.classList.toggle('lockdown', Security.lockdown); },
+  guard(action) {
+    if (Security.lockdown) { toast('Safe Mode is active — this action is paused. Visit the Security tab.', 'warn'); return false; }
+    return RateLimit.check(action);
+  },
+  async reset() {
+    Security.lockdown = false; Security.errCount = 0; Security.suspiciousCount = 0;
+    await DB.kvSet('lockdown', false);
+    Security.applyLockdown();
+    toast('Safe Mode cleared. Welcome back.', 'ok');
+    render();
+  }
+};
+
+/* ---------- File validation ---------- */
+const BLOCKED_EXT = /\.(exe|msi|bat|cmd|sh|ps1|js|mjs|jar|apk|app|com|scr|vbs|html?|xhtml|svg|php|py|pl|dll|deb|dmg|iso)$/i;
+const KIND_OF = f => {
+  const t = f.mime || '', n = f.name.toLowerCase();
+  if (t.startsWith('image/')) return 'photo';
+  if (t.startsWith('video/')) return 'video';
+  if (t.startsWith('audio/')) return 'audio';
+  if (t === 'application/pdf' || /\.pdf$/.test(n)) return 'pdf';
+  return 'doc';
+};
+function validateFile(file) {
+  if (BLOCKED_EXT.test(file.name)) return 'Blocked file type (active/executable content is not allowed)';
+  if (file.size === 0) return 'Empty file';
+  if (file.size > 4 * 1073741824) return 'File over 4 GB — too large for in-browser archiving';
+  const ok = /^(image|video|audio)\//.test(file.type) ||
+    ['application/pdf','text/plain','text/csv','application/json','text/xml','application/xml',
+     'application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+     'application/rtf',''].includes(file.type);
+  if (!ok && !/\.(txt|md|csv|doc|docx|rtf|heic|heif|tif|tiff|raw|dng|cr2|nef|arw|mov|avi|mkv|m4a|wav|flac|ogg|opus|pdf)$/i.test(file.name))
+    return 'Unrecognised file type';
+  return null;
+}
+
+/* ---------- EXIF reader (JPEG/TIFF; date, camera, lens, GPS) ---------- */
+async function readExif(file) {
+  const out = {};
+  try {
+    if (!/image\/(jpeg|tiff)/.test(file.type)) return out;
+    const buf = await file.slice(0, 256 * 1024).arrayBuffer();
+    const v = new DataView(buf);
+    if (v.getUint16(0) !== 0xFFD8) return out; // not JPEG
+    let off = 2;
+    while (off + 4 < v.byteLength) {
+      const marker = v.getUint16(off);
+      const size = v.getUint16(off + 2);
+      if (marker === 0xFFE1 && v.getUint32(off + 4) === 0x45786966) { // "Exif"
+        parseTiff(v, off + 10, out); break;
+      }
+      if ((marker & 0xFF00) !== 0xFF00) break;
+      off += 2 + size;
+    }
+  } catch (e) { /* EXIF is best-effort; never block import */ }
+  return out;
+}
+function parseTiff(v, base, out) {
+  const little = v.getUint16(base) === 0x4949;
+  const g16 = o => v.getUint16(o, little), g32 = o => v.getUint32(o, little);
+  const readIfd = (ifdOff, tags) => {
+    const n = g16(base + ifdOff);
+    for (let i = 0; i < n; i++) {
+      const e = base + ifdOff + 2 + i * 12;
+      const tag = g16(e), type = g16(e + 2), count = g32(e + 4);
+      const sizes = {1:1,2:1,3:2,4:4,5:8,7:1,10:8};
+      const byteLen = (sizes[type] || 1) * count;
+      const valOff = byteLen <= 4 ? e + 8 : base + g32(e + 8);
+      if (tags[tag]) tags[tag](valOff, type, count);
+    }
+    return g32(base + ifdOff + 2 + n * 12); // next IFD
+  };
+  const getStr = (o, c) => { let s=''; for (let i=0;i<c-1;i++){ const ch=v.getUint8(o+i); if(!ch)break; s+=String.fromCharCode(ch);} return s.trim(); };
+  const getRat = o => { const num=g32(o), den=g32(o+4); return den ? num/den : 0; };
+  let exifOff = 0, gpsOff = 0;
+  readIfd(g32(base + 4), {
+    0x010F: (o,t,c) => out.make = getStr(o,c),
+    0x0110: (o,t,c) => out.model = getStr(o,c),
+    0x8769: o => exifOff = g32(o),
+    0x8825: o => gpsOff = g32(o)
+  });
+  if (exifOff) readIfd(exifOff, {
+    0x9003: (o,t,c) => out.dateTaken = getStr(o,c),
+    0x9004: (o,t,c) => out.dateTaken = out.dateTaken || getStr(o,c),
+    0xA434: (o,t,c) => out.lens = getStr(o,c),
+    0xA002: o => out.pxWidth = g32(o),
+    0xA003: o => out.pxHeight = g32(o)
+  });
+  if (gpsOff) {
+    let latRef='N', lonRef='E', lat=null, lon=null;
+    readIfd(gpsOff, {
+      0x0001: (o,t,c) => latRef = getStr(o,c) || 'N',
+      0x0003: (o,t,c) => lonRef = getStr(o,c) || 'E',
+      0x0002: o => lat = getRat(o) + getRat(o+8)/60 + getRat(o+16)/3600,
+      0x0004: o => lon = getRat(o) + getRat(o+8)/60 + getRat(o+16)/3600
+    });
+    if (lat != null && lon != null && (lat || lon)) {
+      out.gps = { lat: +( (latRef==='S'?-lat:lat).toFixed(5) ), lon: +( (lonRef==='W'?-lon:lon).toFixed(5) ) };
+    }
+  }
+}
+function exifDateToTs(s) {
+  const m = /^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/.exec(s || '');
+  if (!m) return null;
+  const d = new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5], +m[6]);
+  return isNaN(d) ? null : d.getTime();
+}
+
+/* ---------- Preview generation (in-memory only; originals untouched) ---------- */
+async function makePreview(file, kind) {
+  try {
+    if (kind === 'photo') {
+      const bmp = await createImageBitmap(file).catch(() => null);
+      if (!bmp) return { preview: null, w: null, ht: null };
+      const scale = Math.min(1, 480 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(bmp.width * scale));
+      c.height = Math.max(1, Math.round(bmp.height * scale));
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.72));
+      const dims = { w: bmp.width, ht: bmp.height };
+      bmp.close();
+      return { preview: blob, ...dims };
+    }
+    if (kind === 'video') {
+      return await new Promise(resolve => {
+        const url = URL.createObjectURL(file);
+        const vd = document.createElement('video');
+        vd.muted = true; vd.preload = 'metadata'; vd.src = url;
+        const done = r => { URL.revokeObjectURL(url); resolve(r); };
+        const timer = setTimeout(() => done({ preview:null }), 6000);
+        vd.onloadeddata = () => { vd.currentTime = Math.min(1, (vd.duration||2)/2); };
+        vd.onseeked = () => {
+          try {
+            const c = document.createElement('canvas');
+            const scale = Math.min(1, 480 / Math.max(vd.videoWidth, vd.videoHeight));
+            c.width = Math.round(vd.videoWidth*scale); c.height = Math.round(vd.videoHeight*scale);
+            c.getContext('2d').drawImage(vd, 0, 0, c.width, c.height);
+            c.toBlob(b => { clearTimeout(timer); done({ preview:b, w:vd.videoWidth, ht:vd.videoHeight, duration:vd.duration }); }, 'image/jpeg', 0.7);
+          } catch(e){ clearTimeout(timer); done({ preview:null, duration: vd.duration }); }
+        };
+        vd.onerror = () => { clearTimeout(timer); done({ preview:null }); };
+      });
+    }
+    if (kind === 'audio') {
+      return await new Promise(resolve => {
+        const url = URL.createObjectURL(file);
+        const a = new Audio(); a.preload = 'metadata'; a.src = url;
+        const timer = setTimeout(() => { URL.revokeObjectURL(url); resolve({}); }, 5000);
+        a.onloadedmetadata = () => { clearTimeout(timer); URL.revokeObjectURL(url); resolve({ duration: a.duration }); };
+        a.onerror = () => { clearTimeout(timer); URL.revokeObjectURL(url); resolve({}); };
+      });
+    }
+  } catch (e) { /* previews are best-effort */ }
+  return {};
+}
+
+/* ---------- Import pipeline ---------- */
+let importing = false;
+async function importFiles(fileList) {
+  if (!Security.guard('import')) return;
+  if (importing) { toast('An import is already running — please wait.', 'warn'); return; }
+  const files = Array.from(fileList);
+  if (!files.length) return;
+  importing = true;
+  const label = $('.importlabel');
+  let ok = 0, skipped = 0, i = 0;
+  for (const file of files) {
+    i++;
+    if (label) label.textContent = `Importing ${i}/${files.length}`;
+    const bad = validateFile(file);
+    if (bad) { skipped++; S.errorLog.push({ t:new Date().toISOString(), msg:`Rejected "${file.name}": ${bad}` });
+      if (/Blocked|Unrecognised/.test(bad)) Security.suspicious(`Rejected unsafe file "${file.name.slice(0,60)}"`);
+      continue; }
+    if (S.files.some(f => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified)) { skipped++; continue; }
+    try {
+      const rec = {
+        id: uid(),
+        name: cleanText(file.name, 300),
+        mime: file.type || '',
+        size: file.size,
+        lastModified: file.lastModified || Date.now(),
+        added: Date.now(),
+        blob: file,                    // private copy inside the browser; the original on disk is never modified
+        kind: KIND_OF({ mime: file.type, name: file.name }),
+        people: [], collections: [], event: '', location: '',
+        notes: { caption:'', note:'', backstory:'', quote:'' },
+        archiveName: '', takenCorrected: null,
+        meta: {}
+      };
+      if (rec.kind === 'photo') rec.meta = await readExif(file);
+      const pv = await makePreview(file, rec.kind);
+      rec.preview = pv.preview || null;
+      if (pv.w) { rec.meta.pxWidth = pv.w; rec.meta.pxHeight = pv.ht; }
+      if (pv.duration) rec.meta.duration = pv.duration;
+      rec.taken = exifDateToTs(rec.meta.dateTaken) || rec.lastModified;  // EXIF first, modified date fallback
+      rec.dateSource = exifDateToTs(rec.meta.dateTaken) ? 'exif' : 'modified';
+      if (rec.meta.gps) rec.location = '';
+      await DB.put('files', rec);
+      S.files.push(rec);
+      ok++;
+      if (ok % 25 === 0) render();
+    } catch (e) {
+      skipped++; Security.onError('Import failed for ' + file.name + ': ' + e.message);
+    }
+  }
+  importing = false;
+  if (label) label.textContent = 'Import';
+  toast(`Imported ${ok} file${ok===1?'':'s'}${skipped ? `, skipped ${skipped}` : ''}. Originals were not modified.`, 'ok');
+  render();
+}
+
+/* ---------- Derived values ---------- */
+function effectiveDate(f){ return f.takenCorrected || f.taken || f.lastModified; }
+function locationLabel(f){
+  if (f.location) return f.location;
+  if (f.meta && f.meta.gps) return `Near ${f.meta.gps.lat.toFixed(2)}, ${f.meta.gps.lon.toFixed(2)}`;
+  return '';
+}
+function fileMatchesQuery(f, q) {
+  const hay = [f.name, f.archiveName, f.location, f.event, f.notes.caption, f.notes.note, f.notes.backstory, f.notes.quote,
+    f.meta.make, f.meta.model, f.meta.lens, f.kind, f.mime, fmtDate(effectiveDate(f), true),
+    ...f.people.map(id => (personById(id)||{}).name || ''), ...f.collections].join(' ').toLowerCase();
+  return q.split(/\s+/).every(w => hay.includes(w));
+}
+function visibleFiles(kindFilter) {
+  let list = S.files;
+  if (kindFilter) list = list.filter(f => kindFilter.includes(f.kind));
+  if (S.query) list = list.filter(f => fileMatchesQuery(f, S.query.toLowerCase()));
+  const flt = S.filters;
+  if (flt.person) list = list.filter(f => f.people.includes(flt.person));
+  if (flt.collection) list = list.filter(f => f.collections.includes(flt.collection));
+  if (flt.location) list = list.filter(f => locationLabel(f) === flt.location);
+  if (flt.day) list = list.filter(f => new Date(effectiveDate(f)).toDateString() === flt.day);
+  return list.slice().sort((a,b) => effectiveDate(b) - effectiveDate(a));
+}
+
+/* ---------- Save helpers ---------- */
+async function saveFileRec(f){ S.settings.changeCount++; await DB.put('files', f); }
+async function saveSettings(){ await DB.kvSet('settings', S.settings); }
+</script>
+
+<script>
+/* ============================================================
+   Part B: navigation, tab rendering, grids, detail view
+   ============================================================ */
+'use strict';
+
+const TABS = [
+  ['dashboard','Dashboard','M3 12 12 4l9 8M6 10v9h12v-9'],
+  ['timeline','Timeline','M4 6h16M4 12h10M4 18h14'],
+  ['calendar','Calendar','M5 5h14v15H5zM5 9h14M9 3v4M15 3v4'],
+  ['photos','Photos','M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4'],
+  ['documents','Documents','M7 3h7l4 4v14H7zM14 3v4h4'],
+  ['people','People','M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5 20c1-3.5 3.5-5 7-5s6 1.5 7 5'],
+  ['locations','Locations','M12 21s-6-6-6-11a6 6 0 1 1 12 0c0 5-6 11-6 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'],
+  ['collections','Collections','M4 7h5l2 2h9v10H4zM4 7V5h6l2 2'],
+  ['memories','Memories','M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.7 12 20 12 20z'],
+  ['zines','Zines & Photobooks','M4 5c3-1.5 5-1.5 8 0 3-1.5 5-1.5 8 0v14c-3-1.5-5-1.5-8 0-3-1.5-5-1.5-8 0zM12 5v14'],
+  ['print','Print','M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z'],
+  ['backup','Backup','M12 3v10m0 0 4-4m-4 4-4-4M4 15v4h16v-4'],
+  ['security','Security','M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'],
+  ['settings','Settings','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4L9.5 5.7a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2L9.8 21h4l.7-2.7a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z']
+];
+const NAV_GROUPS = { dashboard:'Overview', photos:'Archive', memories:'Stories', print:'Output', security:'Safety' };
+const icon = d => { const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('width','16'); s.setAttribute('height','16'); s.setAttribute('viewBox','0 0 24 24');
+  s.setAttribute('fill','none'); s.setAttribute('stroke','currentColor'); s.setAttribute('stroke-width','1.8');
+  s.setAttribute('stroke-linecap','round'); s.setAttribute('stroke-linejoin','round');
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path'); p.setAttribute('d', d); s.append(p); return s; };
+
+function tabCount(id) {
+  switch (id) {
+    case 'photos': return S.files.filter(f=>['photo','video'].includes(f.kind)).length || '';
+    case 'documents': return S.files.filter(f=>['pdf','doc'].includes(f.kind)).length || '';
+    case 'people': return S.people.length || '';
+    case 'memories': return S.memories.length || '';
+    case 'zines': return S.zines.length || '';
+    default: return '';
+  }
+}
+function renderSidebar() {
+  const nav = $('#sidebar'); nav.replaceChildren();
+  for (const [id, label, d] of TABS) {
+    if (NAV_GROUPS[id]) nav.append(h('div', { class:'navgroup', text: NAV_GROUPS[id] }));
+    nav.append(h('button', {
+      class: 'navbtn' + (S.tab === id ? ' active' : ''), 'aria-current': S.tab === id ? 'page' : null,
+      onclick: () => { S.tab = id; S.filters = {}; document.body.classList.remove('navopen'); render(); }
+    }, icon(d), label, h('span', { class:'cnt', text: tabCount(id) })));
+  }
+}
+
+/* ---------- Router ---------- */
+function render() {
+  renderSidebar();
+  renderSelbar();
+  const m = $('#main'); m.replaceChildren();
+  const fn = {
+    dashboard: renderDashboard, timeline: renderTimeline, calendar: renderCalendar,
+    photos: () => renderGridTab('Photos & Videos', ['photo','video']),
+    documents: () => renderGridTab('Documents', ['pdf','doc','audio']),
+    people: renderPeople, locations: renderLocations, collections: renderCollections,
+    memories: renderMemories, zines: renderZines, print: renderPrintTab,
+    backup: renderBackup, security: renderSecurity, settings: renderSettings
+  }[S.tab];
+  try { fn(m); } catch (e) { Security.onError('Render ' + S.tab + ': ' + e.message); m.append(h('div',{class:'empty', text:'Something went wrong rendering this tab. Try another tab.'})); }
+}
+function tabHead(m, title, sub, ...actions) {
+  m.append(h('div', { class:'tabtitle', 'data-screen-label': title },
+    h('h1', { text: title }), sub ? h('span', { class:'sub', text: sub }) : null,
+    h('span', { class:'spacer' }), ...actions));
+}
+
+/* ---------- File cards & lazy grid ---------- */
+const lazyObs = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (e.isIntersecting) {
+      const el = e.target, f = fileById(el.dataset.fid);
+      lazyObs.unobserve(el);
+      if (!f) continue;
+      const u = (f.kind === 'photo' || f.preview) ? urlFor(f) : null;
+      if (u) {
+        const img = h('img', { alt: f.notes.caption || f.name, loading:'lazy' });
+        img.src = u; el.prepend(img);
+        const ph = el.querySelector('.ph'); if (ph) ph.remove();
+      }
+    }
+  }
+}, { rootMargin: '600px' });
+
+const KIND_GLYPH = { photo:'🖼', video:'🎞', audio:'🎙', pdf:'📄', doc:'📄' };
+function fileCard(f) {
+  const card = h('div', {
+    class: 'fcard' + (S.selection.has(f.id) ? ' selected' : ''),
+    dataset: { fid: f.id }, tabindex: 0, role: 'button',
+    'aria-label': (f.notes.caption || f.name) + ', ' + fmtDate(effectiveDate(f)),
+    onclick: ev => {
+      if (document.body.classList.contains('selecting') || ev.shiftKey) toggleSelect(f.id, card);
+      else openDetail(f.id);
+    },
+    onkeydown: ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); card.click(); } }
+  },
+    h('div', { class:'ph' }, h('span', { style:{fontSize:'26px'}, text: KIND_GLYPH[f.kind] || '📄' }), h('span', { text: f.name.slice(0, 40) })),
+    h('div', { class:'cap', text: (f.notes.caption || f.name) + ' · ' + fmtDate(effectiveDate(f)) }),
+    h('div', { class:'sel', 'aria-hidden':'true', text: S.selection.has(f.id) ? '✓' : '' }),
+    f.kind !== 'photo' ? h('div', { class:'badge', text: f.kind === 'video' && f.meta.duration ? fmtDur(f.meta.duration) : f.kind.toUpperCase() }) : null
+  );
+  lazyObs.observe(card);
+  return card;
+}
+const fmtDur = s => { s = Math.round(s||0); return Math.floor(s/60) + ':' + pad2(s%60); };
+
+// Virtualised (windowed) grid: appends in chunks as the sentinel scrolls into view.
+function chunkedGrid(files) {
+  const wrap = h('div', { id:'gridwrap' });
+  const grid = h('div', { class:'cardgrid' });
+  wrap.append(grid);
+  let i = 0;
+  const CHUNK = 60;
+  const sentinel = h('div', { style:{height:'10px'} });
+  const more = () => {
+    const end = Math.min(files.length, i + CHUNK);
+    for (; i < end; i++) grid.append(fileCard(files[i]));
+    if (i >= files.length) { obs.disconnect(); sentinel.remove(); }
+  };
+  const obs = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) more(); }, { rootMargin:'900px' });
+  more(); wrap.append(sentinel); obs.observe(sentinel);
+  return wrap;
+}
+
+function renderGridTab(title, kinds) {
+  const m = $('#main');
+  const files = visibleFiles(kinds);
+  tabHead(m, title, `${files.length} item${files.length===1?'':'s'}` + (S.query ? ` matching “${S.query}”` : ''),
+    h('button', { class:'btn small', onclick: toggleSelectMode, text: document.body.classList.contains('selecting') ? 'Done selecting' : 'Select' }),
+    h('button', { class:'btn small primary needs-safe', onclick: () => $('#fileinput').click(), text:'+ Import' }));
+  if (S.filters.person || S.filters.collection || S.filters.day || S.filters.location) {
+    const p = S.filters.person && personById(S.filters.person);
+    m.append(h('div', { style:{marginBottom:'12px'} }, h('span', { class:'chip' },
+      'Filter: ' + (p ? p.name : S.filters.collection || S.filters.location || S.filters.day),
+      h('button', { 'aria-label':'Clear filter', text:'✕', onclick: () => { S.filters = {}; render(); } }))));
+  }
+  m.append(files.length ? chunkedGrid(files) : emptyImport(title));
+}
+function emptyImport(what) {
+  return h('div', { class:'empty' },
+    h('div', { class:'big', text: 'No ' + what.toLowerCase() + ' yet' }),
+    h('div', {}, 'Drag files anywhere on this page, or ', h('button', { class:'btn small primary needs-safe', onclick:() => $('#fileinput').click(), text:'Import files' })),
+    h('p', { class:'tiny', style:{marginTop:'10px'}, text:'Your files stay on this device. Originals are never modified, compressed or deleted.' }));
+}
+
+/* ---------- Selection ---------- */
+function toggleSelectMode() {
+  document.body.classList.toggle('selecting');
+  if (!document.body.classList.contains('selecting')) S.selection.clear();
+  render();
+}
+function toggleSelect(id, card) {
+  if (S.selection.has(id)) S.selection.delete(id); else S.selection.add(id);
+  document.body.classList.add('selecting');
+  if (card) { card.classList.toggle('selected', S.selection.has(id));
+    const s = card.querySelector('.sel'); if (s) s.textContent = S.selection.has(id) ? '✓' : ''; }
+  renderSelbar();
+}
+function renderSelbar() {
+  const bar = $('#selbar');
+  bar.replaceChildren();
+  const n = S.selection.size;
+  bar.classList.toggle('show', n > 0);
+  if (!n) return;
+  const ids = [...S.selection];
+  bar.append(
+    h('b', { text: n + ' selected' }),
+    h('button', { class:'btn small', text:'Tag people', onclick:() => batchTagModal(ids) }),
+    h('button', { class:'btn small', text:'Collection', onclick:() => batchCollectionModal(ids) }),
+    h('button', { class:'btn small', text:'New memory', onclick:() => memoryModal(null, ids) }),
+    h('button', { class:'btn small needs-safe', text:'Rename', onclick:() => renameModal(ids) }),
+    h('button', { class:'btn small needs-safe', text:'Print', onclick:() => { S.tab='print'; render(); toast('Choose a layout — your selection is ready to print.'); } }),
+    h('button', { class:'btn small needs-safe', text:'Email', onclick:() => emailFiles(ids) }),
+    h('button', { class:'btn small ghost', text:'Clear', onclick:() => { S.selection.clear(); document.body.classList.remove('selecting'); render(); } })
+  );
+}
+
+/* ---------- Detail modal ---------- */
+function modal(content, opts) {
+  const root = $('#modalroot');
+  const back = h('div', { class:'modal-back', onclick: e => { if (e.target === back) close(); } });
+  const box = h('div', { class:'modal ' + ((opts||{}).cls || ''), role:'dialog', 'aria-modal':'true' });
+  const close = () => { back.remove(); document.removeEventListener('keydown', esc); };
+  const esc = e => { if (e.key === 'Escape') close(); };
+  document.addEventListener('keydown', esc);
+  box.append(h('button', { class:'btn small ghost mclose', 'aria-label':'Close', text:'✕', onclick: close }));
+  box.append(content);
+  back.append(box); root.append(back);
+  return close;
+}
+
+function openDetail(id) {
+  const f = fileById(id); if (!f) return;
+  const media = h('div', { class:'detail-media' });
+  const full = urlFor(f, true);
+  if (f.kind === 'photo') media.append(h('img', { src: full, alt: f.notes.caption || f.name }));
+  else if (f.kind === 'video') media.append(h('video', { src: full, controls: true }));
+  else if (f.kind === 'audio') media.append(h('div', { class:'panel', style:{textAlign:'center'} }, h('div',{style:{fontSize:'40px'},text:'🎙'}), h('audio', { src: full, controls: true, style:{width:'100%'} })));
+  else if (f.kind === 'pdf') {
+    // Sandboxed preview: no scripts can run from the document.
+    const fr = h('iframe', { sandbox:'', title:'PDF preview (sandboxed)' }); fr.src = full;
+    media.append(fr, h('p', { class:'tiny', text:'PDF preview is sandboxed for safety. Some browsers may not display it — use Open below.' }));
+  }
+  else media.append(h('div', { class:'panel', style:{textAlign:'center', padding:'40px'} }, h('div',{style:{fontSize:'40px'},text:'📄'}), h('div',{text:f.name})));
+  media.append(h('div', { style:{display:'flex',gap:'8px',marginTop:'10px',flexWrap:'wrap'} },
+    h('a', { class:'btn small', href: full, download: f.archiveName || f.name, text:'⬇ Save a copy' }),
+    h('a', { class:'btn small', href: full, target:'_blank', rel:'noopener', text:'Open' }),
+    h('button', { class:'btn small needs-safe', text:'✉ Email', onclick:() => emailFiles([f.id]) }),
+    h('button', { class:'btn small needs-safe', text:'🖨 Print', onclick:() => printFiles([f.id], 'A4') })
+  ));
+
+  const d = new Date(effectiveDate(f));
+  const meta = h('table', { class:'metatable' },
+    row('Original name', f.name), row('Archive name', f.archiveName || '—'),
+    row('Type', f.mime || f.kind), row('Size', fmtBytes(f.size)),
+    row('Dimensions', f.meta.pxWidth ? f.meta.pxWidth + ' × ' + f.meta.pxHeight : '—'),
+    row('Duration', f.meta.duration ? fmtDur(f.meta.duration) : '—'),
+    row('Taken', fmtDate(f.taken, true) + (f.dateSource === 'exif' ? ' (from EXIF)' : ' (file modified date)')),
+    row('Corrected date', f.takenCorrected ? fmtDate(f.takenCorrected, true) : '—'),
+    row('Camera', [f.meta.make, f.meta.model].filter(Boolean).join(' ') || '—'),
+    row('Lens', f.meta.lens || '—'),
+    row('GPS', f.meta.gps ? f.meta.gps.lat + ', ' + f.meta.gps.lon : '—'),
+    row('Modified', fmtDate(f.lastModified, true)),
+    row('Imported', fmtDate(f.added, true)));
+  function row(a, b){ return h('tr', {}, h('td', { text:a }), h('td', { text:String(b) })); }
+
+  const peopleWrap = h('div', { style:{display:'flex',gap:'6px',flexWrap:'wrap',margin:'4px 0'} });
+  const drawPeople = () => {
+    peopleWrap.replaceChildren(
+      ...f.people.map(pid => { const p = personById(pid); return p && h('span', { class:'chip' }, p.name,
+        h('button', { 'aria-label':'Remove '+p.name, text:'✕', onclick: async () => { f.people = f.people.filter(x=>x!==pid); await saveFileRec(f); drawPeople(); } })); }),
+      h('button', { class:'btn small ghost', text:'+ person', onclick: () => pickPerson(async p => { if (!f.people.includes(p.id)) { f.people.push(p.id); await saveFileRec(f); drawPeople(); } }) }));
+  };
+  drawPeople();
+
+  const collWrap = h('div', { style:{display:'flex',gap:'6px',flexWrap:'wrap',margin:'4px 0'} });
+  const drawColl = () => {
+    collWrap.replaceChildren(
+      ...f.collections.map(c => h('span', { class:'chip' }, c,
+        h('button', { 'aria-label':'Remove '+c, text:'✕', onclick: async () => { f.collections = f.collections.filter(x=>x!==c); await saveFileRec(f); drawColl(); } }))),
+      h('button', { class:'btn small ghost', text:'+ collection', onclick: () => pickCollection(async c => { if (!f.collections.includes(c)) { f.collections.push(c); await saveFileRec(f); drawColl(); } }) }));
+  };
+  drawColl();
+
+  const noteField = (key, label, ph) => {
+    const t = h('textarea', { placeholder: ph, 'aria-label': label });
+    t.value = f.notes[key] || '';
+    t.addEventListener('change', async () => { f.notes[key] = cleanText(t.value, 20000); await saveFileRec(f); });
+    return [h('label', { class:'f', text: label }), t];
+  };
+  const dateIn = h('input', { type:'date', value: d && !isNaN(d) ? `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}` : '' });
+  const timeIn = h('input', { type:'time', value: d && !isNaN(d) ? `${pad2(d.getHours())}:${pad2(d.getMinutes())}` : '' });
+  const applyDate = async () => {
+    if (!dateIn.value) return;
+    const nd = new Date(dateIn.value + 'T' + (timeIn.value || '12:00'));
+    if (!isNaN(nd)) { f.takenCorrected = nd.getTime(); await saveFileRec(f); toast('Date corrected (metadata only — the original file is unchanged).', 'ok'); }
+  };
+
+  const locIn = h('input', { type:'text', value: f.location || '', placeholder:'e.g. Grandma’s house, Accra', style:{width:'100%'} });
+  locIn.addEventListener('change', async () => { f.location = cleanText(locIn.value, 200); await saveFileRec(f); });
+  const evIn = h('input', { type:'text', value: f.event || '', placeholder:'e.g. Ama’s 5th birthday', style:{width:'100%'} });
+  evIn.addEventListener('change', async () => { f.event = cleanText(evIn.value, 200); await saveFileRec(f); });
+
+  modal(h('div', {},
+    h('h2', { text: f.notes.caption || f.name }),
+    h('div', { class:'detail-flex' },
+      media,
+      h('div', { class:'detail-side' },
+        h('label', { class:'f', text:'People in this file' }), peopleWrap,
+        h('label', { class:'f', text:'Collections' }), collWrap,
+        h('label', { class:'f', text:'Location' }), locIn,
+        h('label', { class:'f', text:'Event' }), evIn,
+        h('label', { class:'f', text:'Correct date & time (saved as metadata only)' }),
+        h('div', { style:{display:'flex',gap:'6px',flexWrap:'wrap'} }, dateIn, timeIn, h('button', { class:'btn small', text:'Apply', onclick: applyDate })),
+        ...noteField('caption', 'Caption', 'A short title for this file'),
+        ...noteField('note', 'Notes & thoughts', 'Anything worth remembering…'),
+        ...noteField('backstory', 'Back story', 'The story behind this moment — who, where, why it matters…'),
+        ...noteField('quote', 'Quote / voice memory description', '“What someone said…”'),
+        h('hr', { class:'sep' }),
+        h('details', { class:'acc' }, h('summary', { text:'File metadata' }), meta)
+      ))
+  ));
+}
+
+/* ---------- Pickers ---------- */
+function pickPerson(cb) {
+  const list = h('div', { class:'rowlist' });
+  const nameIn = h('input', { type:'text', placeholder:'New person’s name…', style:{flex:'1'} });
+  const drawList = () => {
+    list.replaceChildren(...S.people.map(p => h('button', { class:'rowitem', style:{cursor:'pointer',width:'100%',font:'inherit',color:'inherit',textAlign:'left'},
+      onclick: () => { close(); cb(p); } }, h('span', { class:'avatar', style:{width:'30px',height:'30px',fontSize:'13px'}, text: initials(p.name) }), p.name,
+      h('span', { class:'muted', text: p.relationship || '' }))));
+    if (!S.people.length) list.append(h('p', { class:'muted', text:'No people yet — add your first family member below.' }));
+  };
+  drawList();
+  const close = modal(h('div', {}, h('h2', { text:'Tag a person' }), list, h('hr', { class:'sep' }),
+    h('div', { style:{display:'flex',gap:'8px'} }, nameIn,
+      h('button', { class:'btn small primary', text:'Add', onclick: async () => {
+        const name = cleanText(nameIn.value, 120).trim(); if (!name) return;
+        const p = { id: uid(), name, relationship:'', birthday:'', notes:'' };
+        S.people.push(p); await DB.put('people', p); close(); cb(p);
+      } }))), { cls:'narrow' });
+}
+const initials = n => (n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+
+const DEFAULT_COLLECTIONS = ['Family Events','Birthdays','School','Health','Travel','Home','Documents','Letters','Drawings','Receipts','Voice Memories','Videos','Old Photos','Important Records'];
+function allCollections() {
+  const set = new Set(DEFAULT_COLLECTIONS);
+  for (const f of S.files) f.collections.forEach(c => set.add(c));
+  return [...set];
+}
+function pickCollection(cb) {
+  const customIn = h('input', { type:'text', placeholder:'Custom collection name…', style:{flex:'1'} });
+  const close = modal(h('div', {}, h('h2', { text:'Add to collection' }),
+    h('div', { style:{display:'flex',gap:'7px',flexWrap:'wrap'} },
+      ...allCollections().map(c => h('button', { class:'btn small', text:c, onclick: () => { close(); cb(c); } }))),
+    h('hr', { class:'sep' }),
+    h('div', { style:{display:'flex',gap:'8px'} }, customIn,
+      h('button', { class:'btn small primary', text:'Create', onclick: () => {
+        const c = cleanText(customIn.value, 80).trim(); if (c) { close(); cb(c); } } }))), { cls:'narrow' });
+}
+function batchTagModal(ids) {
+  pickPerson(async p => {
+    for (const id of ids) { const f = fileById(id); if (f && !f.people.includes(p.id)) { f.people.push(p.id); await DB.put('files', f); } }
+    toast(`Tagged ${ids.length} files with ${p.name}.`, 'ok'); render();
+  });
+}
+function batchCollectionModal(ids) {
+  pickCollection(async c => {
+    for (const id of ids) { const f = fileById(id); if (f && !f.collections.includes(c)) { f.collections.push(c); await DB.put('files', f); } }
+    toast(`Added ${ids.length} files to “${c}”.`, 'ok'); render();
+  });
+}
+</script>
+
+<script>
+/* ============================================================
+   Part C: dashboard, timeline, calendar, people, locations,
+           collections, memories
+   ============================================================ */
+'use strict';
+
+/* ---------- Dashboard ---------- */
+function countKind(k){ return S.files.filter(f => f.kind === k).length; }
+function onThisDayFiles() {
+  const now = new Date();
+  return S.files.filter(f => { const d = new Date(effectiveDate(f));
+    return d.getDate() === now.getDate() && d.getMonth() === now.getMonth() && d.getFullYear() !== now.getFullYear(); });
+}
+function healthReport() {
+  const noDate = S.files.filter(f => f.dateSource !== 'exif' && !f.takenCorrected);
+  const noPeople = S.files.filter(f => !f.people.length && ['photo','video'].includes(f.kind));
+  const noLoc = S.files.filter(f => !locationLabel(f));
+  const noNotes = S.files.filter(f => !f.notes.caption && !f.notes.note && !f.notes.backstory);
+  const big = S.files.filter(f => f.size > 200*1048576);
+  const dupes = [];
+  const bySize = {};
+  for (const f of S.files) { const k = f.size + '|' + f.kind; (bySize[k] = bySize[k] || []).push(f); }
+  for (const k in bySize) if (bySize[k].length > 1) dupes.push(...bySize[k]);
+  const lastBackup = S.settings.backupHistory[S.settings.backupHistory.length-1];
+  const notBackedUp = lastBackup ? S.files.filter(f => f.added > lastBackup.t).length : S.files.length;
+  return { noDate, noPeople, noLoc, noNotes, big, dupes, notBackedUp };
+}
+function renderDashboard(m) {
+  tabHead(m, S.settings.archiveName, 'Local-first · nothing leaves this device',
+    h('button', { class:'btn primary needs-safe', onclick:() => $('#fileinput').click(), text:'+ Import files' }));
+  const hr = healthReport();
+  const lastBackup = S.settings.backupHistory[S.settings.backupHistory.length-1];
+  const stat = (n, l, go) => h('button', { class:'stat', style:{cursor:'pointer',textAlign:'left',font:'inherit',color:'inherit'}, onclick:go },
+    h('div', { class:'n', text:String(n) }), h('div', { class:'l', text:l }));
+  m.append(h('div', { class:'statrow', style:{marginBottom:'16px'} },
+    stat(countKind('photo'), 'Photos', ()=>{S.tab='photos';render();}),
+    stat(countKind('video'), 'Videos', ()=>{S.tab='photos';render();}),
+    stat(countKind('pdf')+countKind('doc'), 'Documents', ()=>{S.tab='documents';render();}),
+    stat(countKind('audio'), 'Audio', ()=>{S.tab='documents';render();}),
+    stat(S.memories.length, 'Memories', ()=>{S.tab='memories';render();}),
+    stat(S.people.length, 'People', ()=>{S.tab='people';render();})
+  ));
+
+  const otd = onThisDayFiles();
+  const recent = S.files.slice().sort((a,b)=>b.added-a.added).slice(0,8);
+  m.append(h('div', { class:'grid2' },
+    h('div', { class:'panel' }, h('h2', { text:'On This Day' }),
+      otd.length ? h('div', { class:'cardgrid', style:{gridTemplateColumns:'repeat(auto-fill,minmax(110px,1fr))'} }, otd.slice(0,8).map(fileCard))
+        : h('p', { class:'muted', text:'No memories from this day in earlier years — yet. Keep archiving.' })),
+    h('div', { class:'panel' }, h('h2', { text:'Recent imports' }),
+      recent.length ? h('div', { class:'cardgrid', style:{gridTemplateColumns:'repeat(auto-fill,minmax(110px,1fr))'} }, recent.map(fileCard))
+        : h('p', { class:'muted', text:'Nothing imported yet. Drag photos, videos, documents or audio anywhere on this page.' })),
+    h('div', { class:'panel' }, h('h2', { text:'Archive health' }),
+      h('div', { class:'rowlist' },
+        healthRow(hr.noDate.length, 'files without a taken date', 'warn'),
+        healthRow(hr.noPeople.length, 'photos/videos without people tags', 'warn'),
+        healthRow(hr.noLoc.length, 'files without a location', 'off'),
+        healthRow(hr.noNotes.length, 'files without notes or stories', 'off'),
+        healthRow(hr.dupes.length, 'duplicate-looking files (same size & type)', 'warn'),
+        healthRow(hr.big.length, 'very large files (over 200 MB)', 'off'),
+        healthRow(hr.notBackedUp, 'files added since last backup', hr.notBackedUp ? 'bad' : 'ok'))),
+    h('div', { class:'panel' }, h('h2', { text:'Status' }),
+      h('div', { class:'rowlist' },
+        statusRow(true, 'Local-first mode active'),
+        statusRow(S.settings.encryptionOn, S.settings.encryptionOn ? 'Metadata encryption is set up' : 'Encryption not set up (optional)'),
+        statusRow(!!lastBackup, lastBackup ? 'Last backup: ' + fmtDate(lastBackup.t, true) : 'No backup yet — export one from the Backup tab'),
+        statusRow(!Security.lockdown, Security.lockdown ? 'Kill switch: ENGAGED (Safe Mode)' : 'Kill switch: standing by'),
+        statusRow(true, 'Files missing metadata: ' + hr.noDate.length)),
+      h('div', { style:{marginTop:'10px'} }, h('button', { class:'btn small', text:'Open Security panel', onclick:()=>{S.tab='security';render();} })))
+  ));
+  function healthRow(n, label, kind) {
+    return h('div', { class:'rowitem' }, h('span', { class:'dot ' + (n ? kind : 'ok') }), h('b', { text:String(n) }), h('span', { class:'muted', text:label }));
+  }
+  function statusRow(good, label) {
+    return h('div', { class:'rowitem' }, h('span', { class:'dot ' + (good ? 'ok' : 'warn') }), h('span', { text:label }));
+  }
+}
+
+/* ---------- Timeline ---------- */
+function renderTimeline(m) {
+  const files = visibleFiles();
+  tabHead(m, 'Timeline', files.length + ' items, newest first');
+  if (!files.length) return m.append(emptyImport('memories'));
+  let curY = null, curM = null, grid = null;
+  const frag = document.createDocumentFragment();
+  const MAX = 800; // keep DOM sane on huge archives
+  for (const f of files.slice(0, MAX)) {
+    const d = new Date(effectiveDate(f));
+    if (d.getFullYear() !== curY) { curY = d.getFullYear(); curM = null; frag.append(h('div', { class:'tl-year', text: String(curY) })); }
+    if (d.getMonth() !== curM) { curM = d.getMonth();
+      frag.append(h('div', { class:'tl-month', text: d.toLocaleDateString(undefined,{month:'long'}) }));
+      grid = h('div', { class:'cardgrid' }); frag.append(grid); }
+    grid.append(fileCard(f));
+  }
+  if (files.length > MAX) frag.append(h('p', { class:'muted', style:{marginTop:'14px'}, text:`Showing the most recent ${MAX} items. Use search or the Calendar to reach older ones.` }));
+  m.append(frag);
+}
+
+/* ---------- Calendar ---------- */
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function filesOn(y, mo, d) {
+  return S.files.filter(f => { const t = new Date(effectiveDate(f));
+    return t.getFullYear() === y && (mo == null || t.getMonth() === mo) && (d == null || t.getDate() === d); });
+}
+function memoriesOn(y, mo, d) {
+  return S.memories.filter(mm => { if (!mm.date) return false; const t = new Date(mm.date);
+    return t.getFullYear() === y && (mo == null || t.getMonth() === mo) && (d == null || t.getDate() === d); });
+}
+function renderCalendar(m) {
+  const c = S.calendar;
+  tabHead(m, 'Calendar', null,
+    ...['day','month','year','timeline','onthisday'].map(v =>
+      h('button', { class:'btn small' + (c.view === v ? ' primary' : ''), text: v === 'onthisday' ? 'On This Day' : v[0].toUpperCase()+v.slice(1),
+        onclick:() => { c.view = v; render(); } })));
+  if (c.view === 'timeline') return renderTimelineInto(m);
+  if (c.view === 'onthisday') {
+    const otd = onThisDayFiles();
+    m.append(h('h2', { style:{margin:'6px 0 12px'}, text:'On this day, ' + new Date().toLocaleDateString(undefined,{month:'long',day:'numeric'}) }));
+    return m.append(otd.length ? chunkedGrid(otd) : h('div', { class:'empty', text:'No memories from this day in past years yet.' }));
+  }
+  const nav = h('div', { style:{display:'flex',gap:'8px',alignItems:'center',margin:'4px 0 14px'} },
+    h('button', { class:'btn small', 'aria-label':'Previous', text:'‹', onclick:() => { if (c.view==='year') c.y--; else { c.m--; if (c.m<0){c.m=11;c.y--;} } render(); } }),
+    h('h2', { text: c.view === 'year' ? String(c.y) : MONTHS[c.m] + ' ' + c.y }),
+    h('button', { class:'btn small', 'aria-label':'Next', text:'›', onclick:() => { if (c.view==='year') c.y++; else { c.m++; if (c.m>11){c.m=0;c.y++;} } render(); } }),
+    h('button', { class:'btn small ghost', text:'Today', onclick:() => { const n=new Date(); c.y=n.getFullYear(); c.m=n.getMonth(); render(); } }));
+  m.append(nav);
+
+  if (c.view === 'year') {
+    m.append(h('div', { class:'yeargrid' }, MONTHS.map((name, i) => {
+      const n = filesOn(c.y, i).length;
+      return h('button', { class:'minimonth', style:{font:'inherit',color:'inherit'}, onclick:() => { c.m = i; c.view = 'month'; render(); } },
+        h('div', { class:'mm', text:name }), h('div', { class:'mc', text: n ? n + ' items' : '—' }));
+    })));
+    return;
+  }
+  if (c.view === 'day') {
+    const day = new Date(c.y, c.m, c.d || new Date().getDate());
+    const files = S.files.filter(f => new Date(effectiveDate(f)).toDateString() === day.toDateString())
+      .sort((a,b)=>effectiveDate(a)-effectiveDate(b));
+    m.append(h('h3', { text: day.toLocaleDateString(undefined,{weekday:'long', year:'numeric', month:'long', day:'numeric'}) }));
+    m.append(files.length ? chunkedGrid(files) : h('div', { class:'empty', text:'Nothing on this day.' }));
+    return;
+  }
+  // Month grid
+  const grid = h('div', { class:'calgrid' });
+  for (const dow of ['Mon','Tue','Wed','Thu','Fri','Sat','Sun']) grid.append(h('div', { class:'dow', text:dow }));
+  const first = new Date(c.y, c.m, 1);
+  const startOffset = (first.getDay() + 6) % 7;
+  const daysIn = new Date(c.y, c.m+1, 0).getDate();
+  const today = new Date();
+  for (let i = 0; i < startOffset; i++) grid.append(h('div', { class:'calday out' }));
+  for (let d = 1; d <= daysIn; d++) {
+    const files = filesOn(c.y, c.m, d), mems = memoriesOn(c.y, c.m, d);
+    const isToday = today.getFullYear()===c.y && today.getMonth()===c.m && today.getDate()===d;
+    grid.append(h('button', { class:'calday' + (isToday?' today':''), style:{font:'inherit',color:'inherit',textAlign:'left'},
+      'aria-label': `${d} ${MONTHS[c.m]}: ${files.length} files, ${mems.length} memories`,
+      onclick:() => { c.d = d; c.view = 'day'; render(); } },
+      h('div', { class:'d', text:String(d) }),
+      h('div', { class:'memdots' }, mems.slice(0,6).map(() => h('i'))),
+      files.length ? h('div', { class:'cnt2', text: String(files.length) }) : null));
+  }
+  m.append(grid);
+  m.append(h('p', { class:'tiny', style:{marginTop:'10px'}, text:'Dots are memories; numbers are files on that day. Click a day to open it.' }));
+}
+function renderTimelineInto(m){ const files = visibleFiles(); m.append(files.length ? chunkedGrid(files) : h('div',{class:'empty',text:'Nothing yet.'})); }
+
+/* ---------- People ---------- */
+function renderPeople(m) {
+  tabHead(m, 'People', S.people.length + ' family members',
+    h('button', { class:'btn small primary', text:'+ Add person', onclick:() => personModal(null) }),
+    h('button', { class:'btn small needs-safe', text:'✨ Identify People (AI)', onclick:() => aiAction('Identify People') }));
+  if (!S.people.length) m.append(h('div', { class:'empty' }, h('div', { class:'big', text:'No family members yet' }),
+    'Add the people in your family, then tag them in photos, documents and memories.'));
+  const grid = h('div', { class:'grid2' });
+  for (const p of S.people) {
+    const files = S.files.filter(f => f.people.includes(p.id));
+    const face = files.find(f => f.kind==='photo' && f.preview);
+    const av = h('span', { class:'avatar' }, face ? h('img', { src: urlFor(face), alt:'' }) : initials(p.name));
+    grid.append(h('div', { class:'personcard', role:'button', tabindex:0, onclick:() => personDetail(p),
+      onkeydown: e => { if (e.key==='Enter') personDetail(p); } },
+      av,
+      h('div', { style:{flex:1} }, h('b', { text:p.name }),
+        h('div', { class:'muted', text:[p.relationship, p.birthday && ('b. ' + p.birthday)].filter(Boolean).join(' · ') || '—' })),
+      h('span', { class:'tiny', text: files.length + ' files' })));
+  }
+  m.append(grid);
+}
+function personModal(p) {
+  const isNew = !p;
+  p = p || { id: uid(), name:'', relationship:'', birthday:'', notes:'' };
+  const nameIn = h('input', { type:'text', value:p.name, style:{width:'100%'} });
+  const relIn = h('input', { type:'text', value:p.relationship, placeholder:'e.g. Grandmother, Son, Cousin', style:{width:'100%'} });
+  const bdayIn = h('input', { type:'date', value:p.birthday });
+  const notesIn = h('textarea', { placeholder:'Family context, stories, reminders…' }); notesIn.value = p.notes;
+  const close = modal(h('div', {},
+    h('h2', { text: isNew ? 'Add family member' : 'Edit ' + p.name }),
+    h('label', { class:'f', text:'Name' }), nameIn,
+    h('label', { class:'f', text:'Relationship' }), relIn,
+    h('label', { class:'f', text:'Birthday' }), h('div', {}, bdayIn),
+    h('label', { class:'f', text:'Notes' }), notesIn,
+    h('div', { style:{display:'flex',gap:'8px',marginTop:'14px'} },
+      h('button', { class:'btn primary', text:'Save', onclick: async () => {
+        p.name = cleanText(nameIn.value, 120).trim(); if (!p.name) return toast('A name is required.','warn');
+        p.relationship = cleanText(relIn.value, 120); p.birthday = bdayIn.value; p.notes = cleanText(notesIn.value, 8000);
+        if (isNew) S.people.push(p);
+        await DB.put('people', p); close(); render();
+      } }),
+      !isNew && h('button', { class:'btn danger', text:'Remove person', onclick: async () => {
+        for (const f of S.files) if (f.people.includes(p.id)) { f.people = f.people.filter(x=>x!==p.id); await DB.put('files', f); }
+        S.people = S.people.filter(x => x.id !== p.id); await DB.del('people', p.id); close(); render();
+        toast('Person removed. Their files are untouched.', 'ok');
+      } }))), { cls:'narrow' });
+}
+function personDetail(p) {
+  const files = S.files.filter(f => f.people.includes(p.id)).sort((a,b)=>effectiveDate(b)-effectiveDate(a));
+  modal(h('div', {},
+    h('div', { style:{display:'flex',gap:'12px',alignItems:'center',marginBottom:'12px'} },
+      h('span', { class:'avatar', style:{width:'56px',height:'56px',fontSize:'20px'}, text: initials(p.name) }),
+      h('div', {}, h('h2', { text:p.name, style:{marginBottom:'0'} }),
+        h('div', { class:'muted', text:[p.relationship, p.birthday && ('born ' + p.birthday)].filter(Boolean).join(' · ') })),
+      h('span', { class:'spacer', style:{flex:1} }),
+      h('button', { class:'btn small', text:'Edit', onclick:() => personModal(p) }),
+      h('button', { class:'btn small', text:'View timeline', onclick:() => { S.filters = { person: p.id }; S.tab='photos'; render();
+        document.querySelector('.modal-back') && document.querySelector('.modal-back').remove(); } })),
+    p.notes ? h('p', { class:'storytext', text:p.notes }) : null,
+    h('h3', { text: files.length + ' tagged files' }),
+    files.length ? h('div', { class:'cardgrid', style:{gridTemplateColumns:'repeat(auto-fill,minmax(110px,1fr))'} }, files.slice(0,60).map(fileCard))
+      : h('p', { class:'muted', text:'Not tagged in any files yet. Open a photo and add them under “People”.' })));
+}
+
+/* ---------- Locations ---------- */
+function renderLocations(m) {
+  tabHead(m, 'Locations', 'Grouped from named places and photo GPS metadata — never live tracking',
+    h('button', { class:'btn small needs-safe', text:'✨ Detect Places (AI)', onclick:() => aiAction('Detect Places') }));
+  const groups = new Map();
+  for (const f of S.files) {
+    let key = f.location;
+    if (!key && f.meta.gps) key = 'Near ' + f.meta.gps.lat.toFixed(1) + ', ' + f.meta.gps.lon.toFixed(1);
+    if (!key) continue;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(f);
+  }
+  if (!groups.size) return m.append(h('div', { class:'empty' },
+    h('div', { class:'big', text:'No locations yet' }),
+    'Locations appear from photo GPS metadata, or when you name a place on a file. Location is only ever read from your files — this app never asks for your live position.'));
+  for (const [name, files] of [...groups.entries()].sort((a,b)=>b[1].length-a[1].length)) {
+    m.append(h('div', { class:'panel', style:{marginBottom:'14px'} },
+      h('div', { style:{display:'flex',alignItems:'baseline',gap:'10px',marginBottom:'8px'} },
+        h('h2', { text:'📍 ' + name, style:{marginBottom:0} }), h('span', { class:'muted', text: files.length + ' files' })),
+      h('div', { class:'cardgrid', style:{gridTemplateColumns:'repeat(auto-fill,minmax(110px,1fr))'} },
+        files.sort((a,b)=>effectiveDate(b)-effectiveDate(a)).slice(0,12).map(fileCard)),
+      files.length > 12 ? h('button', { class:'btn small ghost', style:{marginTop:'8px'}, text:'See all', onclick:() => { S.filters={location:name}; S.tab='photos'; render(); } }) : null));
+  }
+}
+
+/* ---------- Collections ---------- */
+function renderCollections(m) {
+  tabHead(m, 'Collections', 'Curated groupings of your archive');
+  const grid = h('div', { class:'grid2' });
+  for (const c of allCollections()) {
+    const files = S.files.filter(f => f.collections.includes(c));
+    const cover = files.find(f => f.preview);
+    grid.append(h('div', { class:'personcard', role:'button', tabindex:0,
+      onclick:() => { S.filters = { collection: c }; S.tab='photos'; render(); },
+      onkeydown: e => { if (e.key==='Enter') { S.filters={collection:c}; S.tab='photos'; render(); } } },
+      h('span', { class:'avatar', style:{borderRadius:'11px'} }, cover ? h('img', { src:urlFor(cover), alt:'' }) : '🗂'),
+      h('div', { style:{flex:1} }, h('b', { text:c }), h('div', { class:'muted', text: files.length ? files.length + ' files' : 'Empty' }))));
+  }
+  m.append(grid);
+  m.append(h('p', { class:'tiny', style:{marginTop:'14px'}, text:'Add files to collections from any photo’s detail view, or select several and use the toolbar.' }));
+}
+
+/* ---------- Memories ---------- */
+function renderMemories(m) {
+  tabHead(m, 'Memories', 'Stories woven from your files',
+    h('button', { class:'btn small primary', text:'+ New memory', onclick:() => memoryModal(null) }),
+    h('button', { class:'btn small needs-safe', text:'✨ Suggest Memory Titles (AI)', onclick:() => aiAction('Suggest Memory Titles') }));
+  if (!S.memories.length) return m.append(h('div', { class:'empty' },
+    h('div', { class:'big', text:'No memories yet' }),
+    'A memory gathers files, people, a place and a story into one keepsake. Select some photos, or start fresh here.'));
+  for (const mem of S.memories.slice().sort((a,b)=>(b.date||0)-(a.date||0))) {
+    const files = mem.fileIds.map(fileById).filter(Boolean);
+    m.append(h('div', { class:'panel', style:{marginBottom:'14px'} },
+      h('div', { style:{display:'flex',gap:'10px',alignItems:'baseline',flexWrap:'wrap'} },
+        h('h2', { text: mem.title, style:{marginBottom:0} }),
+        h('span', { class:'muted', text: [mem.date && fmtDate(mem.date), mem.location].filter(Boolean).join(' · ') }),
+        h('span', { style:{flex:1} }),
+        h('button', { class:'btn small', text:'Edit', onclick:() => memoryModal(mem) }),
+        h('button', { class:'btn small needs-safe', text:'✉ Email', onclick:() => emailMemory(mem) }),
+        h('button', { class:'btn small needs-safe', text:'🖨 Print', onclick:() => printMemory(mem) })),
+      mem.story ? h('p', { class:'storytext', text: mem.story.slice(0, 400) + (mem.story.length > 400 ? '…' : '') }) : null,
+      mem.people.length ? h('div', { style:{display:'flex',gap:'6px',flexWrap:'wrap',margin:'6px 0'} },
+        mem.people.map(pid => { const p = personById(pid); return p && h('span', { class:'chip', text:p.name }); })) : null,
+      files.length ? h('div', { class:'cardgrid', style:{gridTemplateColumns:'repeat(auto-fill,minmax(100px,1fr))',marginTop:'8px'} }, files.slice(0,10).map(fileCard)) : null));
+  }
+}
+function memoryModal(mem, seedIds) {
+  const isNew = !mem;
+  mem = mem || { id: uid(), title:'', date: Date.now(), location:'', people:[], fileIds: seedIds ? [...seedIds] : [], story:'', notes:'' };
+  const titleIn = h('input', { type:'text', value:mem.title, placeholder:'e.g. The summer we moved house', style:{width:'100%'} });
+  const d = new Date(mem.date || Date.now());
+  const dateIn = h('input', { type:'date', value:`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}` });
+  const locIn = h('input', { type:'text', value:mem.location, placeholder:'Where it happened', style:{width:'100%'} });
+  const storyIn = h('textarea', { style:{minHeight:'140px'}, placeholder:'Tell the story — for the family members who weren’t there, and the ones not born yet…' });
+  storyIn.value = mem.story;
+  const peopleWrap = h('div', { style:{display:'flex',gap:'6px',flexWrap:'wrap'} });
+  const drawP = () => peopleWrap.replaceChildren(
+    ...mem.people.map(pid => { const p = personById(pid); return p && h('span', { class:'chip' }, p.name,
+      h('button', { text:'✕', 'aria-label':'Remove', onclick:() => { mem.people = mem.people.filter(x=>x!==pid); drawP(); } })); }),
+    h('button', { class:'btn small ghost', text:'+ person', onclick:() => pickPerson(p => { if (!mem.people.includes(p.id)) mem.people.push(p.id); drawP(); }) }));
+  drawP();
+  const close = modal(h('div', {},
+    h('h2', { text: isNew ? 'New memory' : 'Edit memory' }),
+    h('label', { class:'f', text:'Title' }), titleIn,
+    h('div', { style:{display:'flex',gap:'12px',flexWrap:'wrap'} },
+      h('div', {}, h('label', { class:'f', text:'Date' }), dateIn),
+      h('div', { style:{flex:1,minWidth:'200px'} }, h('label', { class:'f', text:'Location' }), locIn)),
+    h('label', { class:'f', text:'People' }), peopleWrap,
+    h('label', { class:'f', text:'The story' }), storyIn,
+    h('p', { class:'tiny', text: mem.fileIds.length + ' files attached. Select files in Photos and choose “New memory” to attach more.' }),
+    h('div', { style:{display:'flex',gap:'8px',marginTop:'12px'} },
+      h('button', { class:'btn primary', text:'Save memory', onclick: async () => {
+        mem.title = cleanText(titleIn.value, 200).trim() || 'Untitled memory';
+        mem.date = dateIn.value ? new Date(dateIn.value + 'T12:00').getTime() : mem.date;
+        mem.location = cleanText(locIn.value, 200); mem.story = cleanText(storyIn.value, 60000);
+        if (isNew) S.memories.push(mem);
+        await DB.put('memories', mem);
+        S.selection.clear(); document.body.classList.remove('selecting');
+        close(); S.tab = 'memories'; render(); toast('Memory saved.', 'ok');
+      } }),
+      !isNew && h('button', { class:'btn danger', text:'Delete memory', onclick: async () => {
+        S.memories = S.memories.filter(x=>x.id!==mem.id); await DB.del('memories', mem.id); close(); render();
+        toast('Memory deleted. The files inside it are untouched.', 'ok');
+      } }))));
+}
+
+/* ---------- AI hooks (opt-in only) ---------- */
+function aiAction(name) {
+  if (!Security.guard('ai')) return;
+  if (!S.settings.aiEnabled || !S.settings.aiEndpoint) {
+    modal(h('div', {}, h('h2', { text:name }),
+      h('p', { text:'AI features are switched off. Nothing is ever sent to any AI service unless you set one up yourself.' }),
+      h('p', { class:'muted', text:'To enable, add a local AI model endpoint (for example, a model running on your own computer) in Settings → AI. Until then, manual tagging works beautifully.' }),
+      h('button', { class:'btn primary', text:'Open Settings', onclick:() => { document.querySelector('.modal-back').remove(); S.tab='settings'; render(); } })), { cls:'narrow' });
+    return;
+  }
+  toast(`“${name}” would now run against your configured endpoint (${S.settings.aiEndpoint}). This build ships the manual workflow; the hook is ready for a local model.`, 'ok', 7000);
+}
+</script>
+
+<script>
+/* ============================================================
+   Part D: XML/JSON export & import, encryption, backup, email
+   ============================================================ */
+'use strict';
+
+/* ---------- Metadata snapshot (never includes file binaries) ---------- */
+function metadataSnapshot() {
+  return {
+    app: APP.name, version: APP.version, exported: new Date().toISOString(),
+    archiveName: S.settings.archiveName,
+    files: S.files.map(f => ({
+      id: f.id, originalFilename: f.name, archiveFilename: f.archiveName || '',
+      mime: f.mime, kind: f.kind, size: f.size, lastModified: f.lastModified, added: f.added,
+      taken: f.taken, takenCorrected: f.takenCorrected, dateSource: f.dateSource,
+      people: f.people, collections: f.collections, event: f.event, location: f.location,
+      notes: f.notes, meta: f.meta
+    })),
+    people: S.people, memories: S.memories,
+    zines: S.zines.map(z => ({ ...z })),
+    renamePresets: S.settings.renamePresets,
+    encryption: { enabled: S.settings.encryptionOn },
+    backupHistory: S.settings.backupHistory
+  };
+}
+
+/* ---------- XML export ---------- */
+function snapshotToXML(snap) {
+  const doc = document.implementation.createDocument(APP.xmlns, 'homeArchive');
+  const root = doc.documentElement;
+  const el = (parent, name, text, attrs) => {
+    const e = doc.createElementNS(APP.xmlns, name);
+    if (attrs) for (const [k,v] of Object.entries(attrs)) if (v != null) e.setAttribute(k, String(v));
+    if (text != null && text !== '') e.textContent = String(text);
+    parent.append(e); return e;
+  };
+  el(root, 'appVersion', snap.version);
+  el(root, 'archiveName', snap.archiveName);
+  el(root, 'exported', snap.exported);
+  const fs = el(root, 'files');
+  for (const f of snap.files) {
+    const fe = el(fs, 'file', null, { id: f.id });
+    el(fe, 'originalFilename', f.originalFilename);
+    el(fe, 'archiveFilename', f.archiveFilename);
+    el(fe, 'mime', f.mime); el(fe, 'kind', f.kind); el(fe, 'size', f.size);
+    el(fe, 'lastModified', f.lastModified); el(fe, 'added', f.added);
+    el(fe, 'taken', f.taken); if (f.takenCorrected) el(fe, 'takenCorrected', f.takenCorrected);
+    el(fe, 'dateSource', f.dateSource);
+    el(fe, 'event', f.event); el(fe, 'location', f.location);
+    const pe = el(fe, 'people'); f.people.forEach(p => el(pe, 'personRef', p));
+    const ce = el(fe, 'collections'); f.collections.forEach(c => el(ce, 'collection', c));
+    const ne = el(fe, 'notes');
+    for (const k of ['caption','note','backstory','quote']) if (f.notes[k]) el(ne, k, f.notes[k]);
+    const me = el(fe, 'metadata');
+    for (const [k,v] of Object.entries(f.meta || {})) {
+      if (k === 'gps' && v) { el(me, 'gps', null, { lat: v.lat, lon: v.lon }); }
+      else if (v != null) el(me, k, v);
+    }
+  }
+  const ps = el(root, 'people');
+  for (const p of snap.people) { const pe = el(ps, 'person', null, { id: p.id });
+    el(pe, 'name', p.name); el(pe, 'relationship', p.relationship); el(pe, 'birthday', p.birthday); el(pe, 'notes', p.notes); }
+  const ms = el(root, 'memories');
+  for (const mm of snap.memories) { const me = el(ms, 'memory', null, { id: mm.id });
+    el(me, 'title', mm.title); el(me, 'date', mm.date); el(me, 'location', mm.location); el(me, 'story', mm.story);
+    const pr = el(me, 'people'); (mm.people||[]).forEach(p => el(pr, 'personRef', p));
+    const fr = el(me, 'files'); (mm.fileIds||[]).forEach(f => el(fr, 'fileRef', f)); }
+  const zs = el(root, 'zineProjects');
+  for (const z of snap.zines) el(zs, 'zine', JSON.stringify(z), { id: z.id, title: z.title });
+  const rp = el(root, 'renamePresets');
+  snap.renamePresets.forEach(p => el(rp, 'preset', p));
+  el(root, 'encryption', null, { enabled: snap.encryption.enabled });
+  const bh = el(root, 'backupHistory');
+  snap.backupHistory.forEach(b => el(bh, 'backup', null, { t: b.t, type: b.type }));
+  return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(doc);
+}
+
+/* ---------- XML import (defensive; text nodes only) ---------- */
+async function importXML(text) {
+  const doc = new DOMParser().parseFromString(text, 'text/xml');
+  if (doc.querySelector('parsererror')) throw new Error('Not a valid XML file');
+  const root = doc.documentElement;
+  if (root.localName !== 'homeArchive') throw new Error('Not a Home Archive XML file');
+  if (doc.querySelector('script, iframe, object, embed')) { Security.suspicious('XML import contained active content'); throw new Error('Unsafe XML rejected'); }
+  const txt = (parent, sel) => { const e = parent.querySelector(':scope > ' + sel); return e ? cleanText(e.textContent, 60000) : ''; };
+  let merged = 0;
+  // Merge metadata onto files matched by original name + size
+  for (const fe of root.querySelectorAll('files > file')) {
+    const name = txt(fe, 'originalFilename'), size = +txt(fe, 'size');
+    const f = S.files.find(x => x.name === name && x.size === size);
+    if (!f) continue;
+    f.archiveName = txt(fe, 'archiveFilename') || f.archiveName;
+    f.event = txt(fe, 'event') || f.event; f.location = txt(fe, 'location') || f.location;
+    const tc = +txt(fe, 'takenCorrected'); if (tc) f.takenCorrected = tc;
+    const ne = fe.querySelector(':scope > notes');
+    if (ne) for (const k of ['caption','note','backstory','quote']) { const v = txt(ne, k); if (v) f.notes[k] = v; }
+    for (const c of fe.querySelectorAll('collections > collection')) { const v = cleanText(c.textContent, 80); if (v && !f.collections.includes(v)) f.collections.push(v); }
+    await DB.put('files', f); merged++;
+  }
+  for (const pe of root.querySelectorAll('people > person')) {
+    const name = txt(pe, 'name'); if (!name) continue;
+    let p = S.people.find(x => x.name === name);
+    if (!p) { p = { id: pe.getAttribute('id') || uid(), name, relationship:'', birthday:'', notes:'' }; S.people.push(p); }
+    p.relationship = txt(pe, 'relationship') || p.relationship;
+    p.birthday = cleanText(txt(pe, 'birthday'), 20) || p.birthday;
+    p.notes = txt(pe, 'notes') || p.notes;
+    await DB.put('people', p);
+  }
+  for (const me of root.querySelectorAll('memories > memory')) {
+    const id = me.getAttribute('id') || uid();
+    if (S.memories.some(x => x.id === id)) continue;
+    const mem = { id, title: txt(me, 'title') || 'Imported memory', date: +txt(me, 'date') || null,
+      location: txt(me, 'location'), story: txt(me, 'story'),
+      people: [...me.querySelectorAll('people > personRef')].map(e => cleanText(e.textContent, 60)),
+      fileIds: [...me.querySelectorAll('files > fileRef')].map(e => cleanText(e.textContent, 60)), notes: '' };
+    S.memories.push(mem); await DB.put('memories', mem);
+  }
+  const presets = [...root.querySelectorAll('renamePresets > preset')].map(e => cleanText(e.textContent, 200)).filter(Boolean);
+  if (presets.length) S.settings.renamePresets = presets;
+  await saveSettings();
+  return merged;
+}
+
+/* ---------- JSON import (defensive) ---------- */
+async function importJSONText(text) {
+  let data;
+  try { data = JSON.parse(text); } catch { throw new Error('Not valid JSON'); }
+  if (!data || typeof data !== 'object' || !Array.isArray(data.files)) throw new Error('Not a Home Archive JSON file');
+  let merged = 0;
+  for (const rf of data.files.slice(0, 100000)) {
+    if (!rf || typeof rf !== 'object') continue;
+    const f = S.files.find(x => x.name === rf.originalFilename && x.size === rf.size);
+    if (!f) continue;
+    f.archiveName = cleanText(rf.archiveFilename, 300) || f.archiveName;
+    f.event = cleanText(rf.event, 200) || f.event;
+    f.location = cleanText(rf.location, 200) || f.location;
+    if (typeof rf.takenCorrected === 'number') f.takenCorrected = rf.takenCorrected;
+    if (rf.notes && typeof rf.notes === 'object')
+      for (const k of ['caption','note','backstory','quote']) if (typeof rf.notes[k] === 'string' && rf.notes[k]) f.notes[k] = cleanText(rf.notes[k], 60000);
+    if (Array.isArray(rf.collections)) for (const c of rf.collections) { const v = cleanText(c, 80); if (v && !f.collections.includes(v)) f.collections.push(v); }
+    await DB.put('files', f); merged++;
+  }
+  if (Array.isArray(data.people)) for (const rp of data.people) {
+    if (!rp || typeof rp.name !== 'string') continue;
+    const name = cleanText(rp.name, 120); if (!name) continue;
+    let p = S.people.find(x => x.name === name);
+    if (!p) { p = { id: typeof rp.id === 'string' ? rp.id.slice(0,40) : uid(), name, relationship:'', birthday:'', notes:'' }; S.people.push(p); }
+    p.relationship = cleanText(rp.relationship, 120) || p.relationship;
+    p.birthday = cleanText(rp.birthday, 20) || p.birthday;
+    p.notes = cleanText(rp.notes, 8000) || p.notes;
+    await DB.put('people', p);
+  }
+  if (Array.isArray(data.memories)) for (const rm of data.memories) {
+    if (!rm || typeof rm !== 'object') continue;
+    const id = typeof rm.id === 'string' ? rm.id.slice(0,40) : uid();
+    if (S.memories.some(x => x.id === id)) continue;
+    const mem = { id, title: cleanText(rm.title, 200) || 'Imported memory', date: typeof rm.date === 'number' ? rm.date : null,
+      location: cleanText(rm.location, 200), story: cleanText(rm.story, 60000),
+      people: Array.isArray(rm.people) ? rm.people.map(x => cleanText(x, 60)) : [],
+      fileIds: Array.isArray(rm.fileIds) ? rm.fileIds.map(x => cleanText(x, 60)) : [], notes:'' };
+    S.memories.push(mem); await DB.put('memories', mem);
+  }
+  return merged;
+}
+
+/* ---------- Encryption (Web Crypto, AES-GCM + PBKDF2) ---------- */
+const Crypt = {
+  enc: new TextEncoder(), dec: new TextDecoder(),
+  async deriveKey(pass, saltB64) {
+    const salt = saltB64 ? Uint8Array.from(atob(saltB64), c => c.charCodeAt(0)) : crypto.getRandomValues(new Uint8Array(16));
+    const base = await crypto.subtle.importKey('raw', Crypt.enc.encode(pass), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name:'PBKDF2', salt, iterations: 310000, hash:'SHA-256' },
+      base, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']);
+    return { key, saltB64: btoa(String.fromCharCode(...salt)) };
+  },
+  async encryptString(key, text) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, Crypt.enc.encode(text));
+    const out = new Uint8Array(iv.length + ct.byteLength);
+    out.set(iv); out.set(new Uint8Array(ct), iv.length);
+    let b = ''; const u = out; for (let i = 0; i < u.length; i += 8192) b += String.fromCharCode(...u.subarray(i, i+8192));
+    return btoa(b);
+  },
+  async decryptString(key, b64) {
+    const raw = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv: raw.slice(0,12) }, key, raw.slice(12));
+    return Crypt.dec.decode(pt);
+  }
+};
+async function setupEncryption(pass) {
+  const { key, saltB64 } = await Crypt.deriveKey(pass);
+  S.settings.encSalt = saltB64;
+  S.settings.encCheck = await Crypt.encryptString(key, 'home-archive-check');
+  S.settings.encryptionOn = true;
+  S.encKey = key;
+  await saveSettings();
+}
+async function unlockEncryption(pass) {
+  const { key } = await Crypt.deriveKey(pass, S.settings.encSalt);
+  try {
+    const check = await Crypt.decryptString(key, S.settings.encCheck);
+    if (check !== 'home-archive-check') throw 0;
+    S.encKey = key; return true;
+  } catch { return false; }
+}
+
+/* ---------- Backup actions ---------- */
+async function recordBackup(type) {
+  S.settings.backupHistory.push({ t: Date.now(), type });
+  if (S.settings.backupHistory.length > 50) S.settings.backupHistory.shift();
+  await saveSettings(); render();
+}
+function stamp(){ const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
+async function backupXML() {
+  if (!Security.guard('backup')) return;
+  download(new Blob([snapshotToXML(metadataSnapshot())], { type:'application/xml' }), `home-archive-metadata-${stamp()}.xml`);
+  await recordBackup('xml'); toast('XML metadata backup downloaded.', 'ok');
+}
+async function backupJSON() {
+  if (!Security.guard('backup')) return;
+  download(new Blob([JSON.stringify(metadataSnapshot(), null, 2)], { type:'application/json' }), `home-archive-metadata-${stamp()}.json`);
+  await recordBackup('json'); toast('JSON metadata backup downloaded.', 'ok');
+}
+async function backupEncrypted() {
+  if (!Security.guard('backup')) return;
+  if (!S.settings.encryptionOn) { toast('Set an encryption passphrase first (Security tab).', 'warn'); S.tab='security'; render(); return; }
+  if (!S.encKey) { toast('Unlock encryption first with your passphrase (Security tab).', 'warn'); return; }
+  const payload = await Crypt.encryptString(S.encKey, JSON.stringify(metadataSnapshot()));
+  const pkg = JSON.stringify({ app: APP.name, version: APP.version, format:'encrypted-backup-v1', salt: S.settings.encSalt, payload });
+  download(new Blob([pkg], { type:'application/json' }), `home-archive-encrypted-${stamp()}.hab.json`);
+  await recordBackup('encrypted'); toast('Encrypted backup package downloaded.', 'ok');
+}
+async function importBackupFile(file) {
+  if (!Security.guard('import')) return;
+  if (file.size > 100 * 1048576) return toast('Backup file too large.', 'warn');
+  const text = await file.text();
+  try {
+    if (/^\s*</.test(text)) { const n = await importXML(text); toast(`XML backup merged — updated ${n} matching files.`, 'ok'); }
+    else {
+      const probe = JSON.parse(text);
+      if (probe && probe.format === 'encrypted-backup-v1') {
+        const pass = await askPassphrase('Enter the passphrase for this encrypted backup');
+        if (!pass) return;
+        const { key } = await Crypt.deriveKey(pass, probe.salt);
+        let json; try { json = await Crypt.decryptString(key, probe.payload); }
+        catch { return toast('Wrong passphrase — encrypted backups cannot be recovered without it.', 'bad', 7000); }
+        const n = await importJSONText(json); toast(`Encrypted backup merged — updated ${n} matching files.`, 'ok');
+      } else { const n = await importJSONText(text); toast(`JSON backup merged — updated ${n} matching files.`, 'ok'); }
+    }
+    render();
+  } catch (e) { Security.onError('Backup import: ' + e.message); toast('Could not import this backup: ' + e.message, 'bad', 6000); }
+}
+function askPassphrase(title) {
+  return new Promise(res => {
+    const inp = h('input', { type:'password', style:{width:'100%'}, 'aria-label':'Passphrase' });
+    const close = modal(h('div', {}, h('h2', { text:title }), inp,
+      h('p', { class:'tiny', text:'If a passphrase is forgotten, encrypted data cannot be recovered. There is no reset.' }),
+      h('div', { style:{display:'flex',gap:'8px',marginTop:'12px'} },
+        h('button', { class:'btn primary', text:'Continue', onclick:() => { const v = inp.value; close(); res(v); } }),
+        h('button', { class:'btn', text:'Cancel', onclick:() => { close(); res(null); } }))), { cls:'narrow' });
+    setTimeout(() => inp.focus(), 60);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { const v = inp.value; close(); res(v); } });
+  });
+}
+
+/* ---------- Backup tab ---------- */
+function renderBackup(m) {
+  tabHead(m, 'Backup', 'Protect the story, not just the pixels');
+  const hist = S.settings.backupHistory.slice().reverse().slice(0, 10);
+  const pickBackup = h('input', { type:'file', accept:'.xml,.json', hidden:true });
+  pickBackup.addEventListener('change', () => { if (pickBackup.files[0]) importBackupFile(pickBackup.files[0]); pickBackup.value=''; });
+  m.append(pickBackup);
+  m.append(h('div', { class:'grid2' },
+    h('div', { class:'panel' }, h('h2', { text:'Export backups' }),
+      h('p', { class:'muted', text:'Backups contain your metadata: people, tags, dates, notes, stories, collections, rename rules and projects. Your original files stay where they are and are never altered.' }),
+      h('div', { style:{display:'flex',flexDirection:'column',gap:'8px'} },
+        h('button', { class:'btn needs-safe', text:'⬇ Metadata backup (XML)', onclick: backupXML }),
+        h('button', { class:'btn needs-safe', text:'⬇ Metadata backup (JSON)', onclick: backupJSON }),
+        h('button', { class:'btn needs-safe', text:'🔐 Encrypted backup package', onclick: backupEncrypted }),
+        h('button', { class:'btn needs-safe', text:'✉ Send backup by email', onclick: async () => {
+          if (!Security.guard('email')) return;
+          await backupJSON();
+          location.href = mailtoURL('', 'Home Archive backup ' + stamp(),
+            'A Home Archive metadata backup was just downloaded to this device.\n\nAttach the file "home-archive-metadata-' + stamp() + '.json" to this email before sending.\n\n(For privacy, browsers cannot attach files automatically — please attach it manually.)');
+        } }))),
+    h('div', { class:'panel' }, h('h2', { text:'Restore / merge' }),
+      h('p', { class:'muted', text:'Import a backup to merge its metadata onto matching files (matched by original filename and size). Nothing is ever deleted by an import.' }),
+      h('button', { class:'btn needs-safe', text:'⬆ Import backup (XML / JSON / encrypted)', onclick:() => pickBackup.click() }),
+      h('hr', { class:'sep' }),
+      h('h3', { text:'Sync between devices' }),
+      h('p', { class:'muted', text:'To move your archive between your computer and phone: export a backup here, transfer it (email, USB, cloud drive of your choice), import your files on the other device, then import the backup. Tags, stories and dates re-attach automatically.' })),
+    h('div', { class:'panel' }, h('h2', { text:'Backup history' }),
+      hist.length ? h('div', { class:'rowlist' }, hist.map(b => h('div', { class:'rowitem' },
+        h('span', { class:'dot ok' }), fmtDate(b.t, true), h('span', { class:'muted', text: b.type })))) :
+        h('p', { class:'muted', text:'No backups yet. Your first one takes ten seconds.' })),
+    h('div', { class:'panel' }, h('h2', { text:'Honest limitations' }),
+      h('ul', { style:{margin:0,paddingLeft:'18px',fontSize:'13.5px',color:'var(--ink-soft)'} },
+        h('li', { text:'Browsers cannot silently save your full-size originals to disk — that always needs a click from you. Keep originals safe in their own folder or drive.' }),
+        h('li', { text:'Email backups: the file downloads first, then you attach it manually. No email can be sent without your action.' }),
+        h('li', { text:'Everything here lives in this browser’s local storage. Clearing site data removes the archive index (not your original files) — export a backup first.' })))
+  ));
+}
+
+/* ---------- Email ---------- */
+function mailtoURL(to, subject, body) {
+  return 'mailto:' + encodeURIComponent(to || '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body.slice(0, 1800));
+}
+function emailFiles(ids) {
+  if (!Security.guard('email')) return;
+  const files = ids.map(fileById).filter(Boolean);
+  const lines = files.map(f => `• ${f.notes.caption || f.name} — ${fmtDate(effectiveDate(f), true)}${locationLabel(f) ? ', ' + locationLabel(f) : ''}`);
+  const body = `Sharing ${files.length} memor${files.length===1?'y':'ies'} from our family archive:\n\n${lines.join('\n')}\n\n` +
+    `(Files are kept private by the archive — save copies from the archive and attach them to this email manually.)\n\n— Sent from ${APP.name}`;
+  location.href = mailtoURL('', 'Family memories from our archive', body);
+}
+function emailMemory(mem) {
+  if (!Security.guard('email')) return;
+  const people = mem.people.map(id => (personById(id)||{}).name).filter(Boolean).join(', ');
+  const body = `${mem.title}\n${mem.date ? fmtDate(mem.date) : ''}${mem.location ? ' — ' + mem.location : ''}${people ? '\nWith: ' + people : ''}\n\n${(mem.story||'').slice(0,1200)}\n\n— Sent from ${APP.name}`;
+  location.href = mailtoURL('', 'A family memory: ' + mem.title, body);
+}
+function sendBugReport(desc) {
+  if (!Security.guard('email')) return;
+  const logs = S.errorLog.slice(-8).map(e => `${e.t} ${e.msg}`).join('\n') || '(no recent errors)';
+  const body = `App: ${APP.name} v${APP.version}\nBrowser: ${navigator.userAgent}\nPlatform: ${navigator.platform || 'unknown'}\nTime: ${new Date().toISOString()}\n\nWhat happened:\n${desc || '(please describe)'}\n\nRecent error log:\n${logs}\n\n(No private files are included. Attach screenshots manually if helpful.)`;
+  location.href = mailtoURL(S.settings.bugEmail, 'Bug report — ' + APP.name + ' v' + APP.version, body);
+}
+function bugReportModal() {
+  const t = h('textarea', { placeholder:'What were you doing? What did you expect? What happened instead?' });
+  modal(h('div', {}, h('h2', { text:'Report a Bug' }),
+    h('p', { class:'muted', text:'Opens your own email app with the details below. Nothing is sent automatically, and no private files are included.' }),
+    t,
+    h('div', { style:{marginTop:'12px'} }, h('button', { class:'btn primary needs-safe', text:'✉ Open email to report', onclick:() => sendBugReport(cleanText(t.value, 2000)) }))), { cls:'narrow' });
+}
+</script>
+
+<script>
+/* ============================================================
+   Part E: print, bulk rename, zine studio, security, settings,
+           help / privacy / changelog, boot
+   ============================================================ */
+'use strict';
+
+/* ---------- Print ---------- */
+const PAGE_SIZES = { 'A4':'210mm 297mm','A5':'148mm 210mm','A3':'297mm 420mm','Letter':'8.5in 11in','Legal':'8.5in 14in',
+  'Square 8x8':'8in 8in','Square 10x10':'10in 10in','Photo 4x6':'4in 6in','Photo 5x7':'5in 7in','Photo 8x10':'8in 10in' };
+let printPageStyle = null;
+function setPageSize(size, custom) {
+  if (!printPageStyle) { printPageStyle = document.createElement('style'); document.head.append(printPageStyle); }
+  printPageStyle.textContent = '@page{size:' + (custom || PAGE_SIZES[size] || 'auto') + ';margin:10mm}';
+}
+function doPrint(build, size, custom) {
+  if (!Security.guard('print')) return;
+  const area = $('#print-area'); area.replaceChildren();
+  setPageSize(size, custom);
+  build(area);
+  setTimeout(() => window.print(), 350); // let object URLs paint
+}
+function prCaption(f){ return [f.notes.caption || f.name, fmtDate(effectiveDate(f), true), locationLabel(f)].filter(Boolean).join(' · '); }
+function printFiles(ids, size, opts) {
+  const files = ids.map(fileById).filter(Boolean);
+  if (!files.length) return toast('Nothing selected to print.', 'warn');
+  const draft = opts && opts.draft;
+  doPrint(area => {
+    if (opts && opts.contact) {
+      // Contact sheet: grid of thumbnails
+      const pg = h('div', { class:'pr-page' });
+      for (const f of files) if (f.kind === 'photo' || f.preview) pg.append(
+        h('div', { style:{width:'30%'} }, h('img', { src: urlFor(f, false), style:{width:'100%'} }),
+          h('div', { class:'pr-caption', style:{fontSize:'7pt'}, text: prCaption(f) })));
+      area.append(pg);
+    } else {
+      for (const f of files) {
+        if (f.kind !== 'photo' && !f.preview) continue;
+        area.append(h('div', { class:'pr-page' },
+          h('img', { src: urlFor(f, !draft), style:{width:'100%',maxHeight:'85vh',objectFit:'contain'} }),
+          h('div', { class:'pr-caption', text: prCaption(f) })));
+      }
+    }
+  }, size, opts && opts.custom);
+}
+function printMemory(mem) {
+  const files = mem.fileIds.map(fileById).filter(Boolean);
+  doPrint(area => {
+    const people = mem.people.map(id => (personById(id)||{}).name).filter(Boolean).join(', ');
+    area.append(h('div', { class:'pr-page', style:{display:'block'} },
+      h('h1', { style:{fontFamily:'Georgia,serif',fontSize:'22pt'}, text: mem.title }),
+      h('div', { style:{fontSize:'11pt',color:'#555',margin:'4pt 0 10pt'}, text: [mem.date && fmtDate(mem.date), mem.location, people && 'With ' + people].filter(Boolean).join(' · ') }),
+      h('div', { style:{fontFamily:'Georgia,serif',fontSize:'12pt',lineHeight:1.7,whiteSpace:'pre-wrap'}, text: mem.story || '' })));
+    for (const f of files) if (f.kind === 'photo') area.append(h('div', { class:'pr-page' },
+      h('img', { src: urlFor(f, true), style:{width:'100%',maxHeight:'85vh',objectFit:'contain'} }),
+      h('div', { class:'pr-caption', text: prCaption(f) })));
+  }, 'A4');
+}
+function printTimelinePages(size) {
+  const files = visibleFiles().slice(0, 300);
+  doPrint(area => {
+    let pg = null, curKey = '';
+    for (const f of files) {
+      const d = new Date(effectiveDate(f)); const key = d.getFullYear() + '-' + d.getMonth();
+      if (key !== curKey) { curKey = key;
+        pg = h('div', { class:'pr-page' });
+        pg.append(h('h2', { style:{width:'100%',fontFamily:'Georgia,serif'}, text: MONTHS[d.getMonth()] + ' ' + d.getFullYear() }));
+        area.append(pg); }
+      if (f.kind === 'photo' || f.preview) pg.append(h('div', { style:{width:'22%'} },
+        h('img', { src: urlFor(f), style:{width:'100%'} }), h('div', { class:'pr-caption', style:{fontSize:'7pt'}, text: prCaption(f) })));
+    }
+  }, size);
+}
+function printCalendarMonth(size) {
+  const c = S.calendar;
+  doPrint(area => {
+    const wrap = h('div', { style:{display:'block'} });
+    wrap.append(h('h1', { style:{fontFamily:'Georgia,serif'}, text: MONTHS[c.m] + ' ' + c.y }));
+    const table = h('table', { style:{width:'100%',borderCollapse:'collapse',fontSize:'9pt'} });
+    const daysIn = new Date(c.y, c.m+1, 0).getDate();
+    let tr = h('tr'); const startOffset = (new Date(c.y, c.m, 1).getDay() + 6) % 7;
+    for (let i = 0; i < startOffset; i++) tr.append(h('td', { style:{border:'1px solid #ccc',height:'60pt'} }));
+    for (let d = 1; d <= daysIn; d++) {
+      const n = filesOn(c.y, c.m, d).length, mems = memoriesOn(c.y, c.m, d);
+      tr.append(h('td', { style:{border:'1px solid #ccc',height:'60pt',verticalAlign:'top',padding:'3pt'} },
+        h('b', { text: String(d) }), n ? h('div', { text: n + ' files' }) : null,
+        ...mems.map(mm => h('div', { style:{color:'#7a4'}, text:'♥ ' + mm.title.slice(0,20) }))));
+      if ((startOffset + d) % 7 === 0) { table.append(tr); tr = h('tr'); }
+    }
+    if (tr.children.length) table.append(tr);
+    wrap.append(table); area.append(h('div', { class:'pr-page', style:{display:'block'} }, wrap));
+  }, size);
+}
+function renderPrintTab(m) {
+  tabHead(m, 'Print', 'High-resolution originals are used unless you choose draft mode');
+  const sizeSel = h('select', {}, Object.keys(PAGE_SIZES).map(s => h('option', { value:s, text:s })), h('option', { value:'custom', text:'Custom size…' }));
+  const customIn = h('input', { type:'text', placeholder:'e.g. 120mm 120mm', style:{display:'none',width:'140px'} });
+  sizeSel.addEventListener('change', () => customIn.style.display = sizeSel.value === 'custom' ? '' : 'none');
+  const draftChk = h('input', { type:'checkbox', id:'draftchk' });
+  const size = () => sizeSel.value === 'custom' ? 'A4' : sizeSel.value;
+  const custom = () => sizeSel.value === 'custom' ? cleanText(customIn.value, 30) : null;
+  const selIds = () => S.selection.size ? [...S.selection] : visibleFiles(['photo']).slice(0, 20).map(f => f.id);
+  const memSel = h('select', {}, S.memories.map(mm => h('option', { value:mm.id, text:mm.title })));
+  const collSel = h('select', {}, allCollections().map(c => h('option', { value:c, text:c })));
+  m.append(h('div', { class:'grid2' },
+    h('div', { class:'panel' }, h('h2', { text:'Layout' }),
+      h('label', { class:'f', text:'Paper / photo size' }),
+      h('div', { style:{display:'flex',gap:'8px',flexWrap:'wrap'} }, sizeSel, customIn),
+      h('label', { class:'f', style:{display:'flex',gap:'8px',alignItems:'center'} }, draftChk, h('label', { for:'draftchk', text:' Draft mode (fast, low-resolution previews)' })),
+      h('p', { class:'tiny', text: S.selection.size ? S.selection.size + ' files selected — printing uses your selection.' : 'Nothing selected — photo printing uses the 20 most recent photos. Select files in Photos for control.' })),
+    h('div', { class:'panel' }, h('h2', { text:'Print…' }),
+      h('div', { style:{display:'flex',flexDirection:'column',gap:'8px'} },
+        h('button', { class:'btn needs-safe', text:'🖨 Selected photos (one per page)', onclick:() => printFiles(selIds(), size(), { draft: draftChk.checked, custom: custom() }) }),
+        h('button', { class:'btn needs-safe', text:'🖨 Contact sheet', onclick:() => printFiles(selIds(), size(), { contact:true, draft:true, custom: custom() }) }),
+        h('button', { class:'btn needs-safe', text:'🖨 Timeline', onclick:() => printTimelinePages(size()) }),
+        h('button', { class:'btn needs-safe', text:'🖨 Calendar (current month)', onclick:() => printCalendarMonth(size()) }),
+        S.memories.length ? h('div', { style:{display:'flex',gap:'8px'} }, memSel,
+          h('button', { class:'btn small needs-safe', text:'🖨 Memory / family story', onclick:() => { const mm = S.memories.find(x=>x.id===memSel.value); if (mm) printMemory(mm); } })) : null,
+        h('div', { style:{display:'flex',gap:'8px'} }, collSel,
+          h('button', { class:'btn small needs-safe', text:'🖨 Collection', onclick:() => {
+            const ids = S.files.filter(f => f.collections.includes(collSel.value)).map(f=>f.id);
+            printFiles(ids, size(), { contact:true, custom: custom() }); } })),
+        h('p', { class:'tiny', text:'Zines and photobooks print from the Zines & Photobooks studio.' })))));
+}
+
+/* ---------- Bulk rename (metadata only; originals untouched) ---------- */
+function applyPattern(pattern, f, seq) {
+  const d = new Date(effectiveDate(f));
+  const p = f.people[0] ? (personById(f.people[0])||{}).name || '' : '';
+  const map = { '{YYYY}': d.getFullYear(), '{MM}': pad2(d.getMonth()+1), '{DD}': pad2(d.getDate()),
+    '{HH}': pad2(d.getHours()), '{mm}': pad2(d.getMinutes()), '{Person}': p.replace(/\s+/g,'-') || 'Unknown',
+    '{Location}': (f.location || 'NoPlace').replace(/\s+/g,'-'), '{Event}': (f.event || 'Event').replace(/\s+/g,'-'),
+    '{Title}': (f.notes.caption || 'Memory').replace(/\s+/g,'-').slice(0,30), '{Seq}': pad2(seq),
+    '{Orig}': f.name.replace(/\.[^.]+$/, '') };
+  let out = pattern;
+  for (const [k,v] of Object.entries(map)) out = out.split(k).join(String(v));
+  const ext = (f.name.match(/\.[^.]+$/) || [''])[0];
+  return out.replace(/[<>:"/\\|?*]/g, '_').slice(0, 180) + ext;
+}
+function renameModal(ids) {
+  if (!Security.guard('rename')) return;
+  const files = ids.map(fileById).filter(Boolean);
+  const patSel = h('select', { style:{width:'100%'} }, S.settings.renamePresets.map(p => h('option', { value:p, text:p })));
+  const customIn = h('input', { type:'text', placeholder:'Custom pattern, e.g. {YYYY}-{MM}_{Person}_{Seq}', style:{width:'100%'} });
+  const preview = h('div', { class:'rowlist', style:{maxHeight:'220px',overflowY:'auto'} });
+  const pattern = () => cleanText(customIn.value, 200).trim() || patSel.value;
+  const drawPreview = () => preview.replaceChildren(...files.slice(0, 30).map((f, i) => h('div', { class:'rowitem', style:{fontSize:'12px'} },
+    h('span', { class:'muted', text: f.name }), '→', h('b', { text: applyPattern(pattern(), f, i+1) }))));
+  patSel.addEventListener('change', drawPreview); customIn.addEventListener('input', drawPreview);
+  drawPreview();
+  const close = modal(h('div', {},
+    h('h2', { text:'Bulk rename ' + files.length + ' files' }),
+    h('p', { class:'muted', text:'Renaming is stored as archive metadata and saved in your XML — the original files on disk keep their names. To get renamed files, export renamed copies.' }),
+    h('label', { class:'f', text:'Preset' }), patSel,
+    h('label', { class:'f', text:'Or custom pattern — tokens: {YYYY} {MM} {DD} {HH} {mm} {Person} {Location} {Event} {Title} {Seq} {Orig}' }), customIn,
+    h('label', { class:'f', text:'Preview' }), preview,
+    h('div', { style:{display:'flex',gap:'8px',marginTop:'12px',flexWrap:'wrap'} },
+      h('button', { class:'btn primary', text:'Apply archive names', onclick: async () => {
+        let i = 0; for (const f of files) { f.archiveName = applyPattern(pattern(), f, ++i); await DB.put('files', f); }
+        const pat = pattern();
+        if (!S.settings.renamePresets.includes(pat)) { S.settings.renamePresets.push(pat); await saveSettings(); }
+        close(); toast('Archive names applied (metadata only). Rename rule saved.', 'ok'); render();
+      } }),
+      h('button', { class:'btn needs-safe', text:'⬇ Export renamed copies', onclick: async () => {
+        if (!Security.guard('export')) return;
+        let i = 0;
+        for (const f of files.slice(0, 25)) { download(f.blob, applyPattern(pattern(), f, ++i)); await new Promise(r => setTimeout(r, 350)); }
+        toast(files.length > 25 ? 'Exported the first 25 copies (browser limit per batch).' : 'Renamed copies exported. Originals unchanged.', 'ok');
+      } }))));
+}
+
+/* ---------- Zine & Photobook Studio ---------- */
+const ZINE_FORMATS = { 'A5':[148,210],'A4':[210,297],'A3':[297,420],'Letter':[216,279],'Legal':[216,356],
+  'Square 8x8':[203,203],'Square 10x10':[254,254],'Portrait book':[170,240],'Landscape book':[240,170] };
+const ZPX = 2.2; // screen px per mm
+function renderZines(m) {
+  if (S.zineOpen) return renderZineEditor(m, S.zines.find(z => z.id === S.zineOpen));
+  tabHead(m, 'Zines & Photobooks', 'Design keepsakes from your archive',
+    h('button', { class:'btn small primary needs-safe', text:'+ New project', onclick: newZineModal }));
+  if (!S.zines.length) return m.append(h('div', { class:'empty' },
+    h('div', { class:'big', text:'No projects yet' }),
+    'Create a mini zine, a family yearbook, a memory book or a photo essay — then print it or export a PDF via print.'));
+  const grid = h('div', { class:'grid2' });
+  for (const z of S.zines) grid.append(h('div', { class:'personcard', role:'button', tabindex:0,
+    onclick:() => { S.zineOpen = z.id; render(); } },
+    h('span', { class:'avatar', style:{borderRadius:'8px'}, text:'📖' }),
+    h('div', { style:{flex:1} }, h('b', { text:z.title }),
+      h('div', { class:'muted', text:`${z.kind} · ${z.format} · ${z.pages.length} pages · ${z.cover}` })),
+    h('button', { class:'btn small danger', text:'Delete', onclick: async e => { e.stopPropagation();
+      S.zines = S.zines.filter(x=>x.id!==z.id); await DB.del('zines', z.id); render(); toast('Project deleted. Files untouched.','ok'); } })));
+  m.append(grid);
+}
+function newZineModal() {
+  if (!Security.guard('zine')) return;
+  const titleIn = h('input', { type:'text', placeholder:'e.g. Mensah Family Yearbook 2026', style:{width:'100%'} });
+  const kindSel = h('select', {}, ['Mini zine','Staple-bound zine','Soft cover photobook','Hard cover photobook','Family yearbook','Memory book','Document book','Photo essay'].map(k => h('option', { value:k, text:k })));
+  const fmtSel = h('select', {}, Object.keys(ZINE_FORMATS).map(k => h('option', { value:k, text:k })));
+  const coverSel = h('select', {}, ['Soft cover','Hard cover','Hard cover + dust jacket'].map(k => h('option', { value:k, text:k })));
+  const pagesIn = h('input', { type:'number', value:8, min:4, max:120, style:{width:'80px'} });
+  const close = modal(h('div', {}, h('h2', { text:'New zine / photobook' }),
+    h('label', { class:'f', text:'Title' }), titleIn,
+    h('div', { style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'10px'} },
+      h('div', {}, h('label', { class:'f', text:'Type' }), kindSel),
+      h('div', {}, h('label', { class:'f', text:'Page format' }), fmtSel),
+      h('div', {}, h('label', { class:'f', text:'Cover' }), coverSel),
+      h('div', {}, h('label', { class:'f', text:'Pages' }), pagesIn)),
+    h('div', { style:{marginTop:'14px'} }, h('button', { class:'btn primary', text:'Create project', onclick: async () => {
+      const n = Math.min(120, Math.max(4, +pagesIn.value || 8));
+      const z = { id: uid(), title: cleanText(titleIn.value, 160).trim() || 'Untitled book', kind: kindSel.value,
+        format: fmtSel.value, cover: coverSel.value, bleed: 3, margin: 10, gutter: 6, cropMarks: false, pageNumbers: true,
+        pages: Array.from({ length: n }, () => ({ items: [] })) };
+      S.zines.push(z); await DB.put('zines', z); close(); S.zineOpen = z.id; render();
+    } }))), { cls:'narrow' });
+}
+async function saveZine(z){ await DB.put('zines', z); }
+function renderZineEditor(m, z) {
+  if (!z) { S.zineOpen = null; return render(); }
+  const [wmm, hmm] = ZINE_FORMATS[z.format] || [148,210];
+  const spine = (z.pages.length * (z.cover.startsWith('Hard') ? 0.12 : 0.07)).toFixed(1);
+  tabHead(m, z.title, `${z.kind} · ${z.format} · spine ≈ ${spine} mm`,
+    h('button', { class:'btn small', text:'+ Page', onclick: async () => { z.pages.push({ items: [] }); await saveZine(z); render(); } }),
+    h('button', { class:'btn small', text: z.pageNumbers ? 'Page numbers: on' : 'Page numbers: off', onclick: async () => { z.pageNumbers = !z.pageNumbers; await saveZine(z); render(); } }),
+    h('button', { class:'btn small needs-safe', text:'🖨 Print / PDF', onclick:() => printZine(z) }),
+    h('button', { class:'btn small ghost', text:'← Projects', onclick:() => { S.zineOpen = null; S.zineSel = null; render(); } }));
+  const ed = h('div', { id:'zine-editor' });
+  // Tray of archive photos to drag from
+  const tray = h('div', { class:'panel', style:{padding:'6px'} }, h('h3', { style:{padding:'6px 10px 0'}, text:'Drag photos onto pages' }),
+    h('div', { id:'zine-tray' }, S.files.filter(f => f.kind === 'photo' && f.preview).slice(0, 200).map(f => {
+      const img = h('img', { src: urlFor(f), alt: f.name, draggable: true, title: f.notes.caption || f.name });
+      img.addEventListener('dragstart', e => e.dataTransfer.setData('text/x-ha-file', f.id));
+      return img; })));
+  const pagesWrap = h('div', {});
+  const W = wmm * ZPX, H = hmm * ZPX;
+  const marginPx = z.margin * ZPX;
+  // Cover + facing spreads
+  const spreads = [];
+  spreads.push([0]); // cover
+  for (let i = 1; i < z.pages.length; i += 2) spreads.push(i + 1 < z.pages.length ? [i, i+1] : [i]);
+  spreads.forEach((idxs, si) => {
+    const spread = h('div', { class:'zine-spread' });
+    idxs.forEach(pi => {
+      const page = z.pages[pi];
+      const pgEl = h('div', { class:'zine-page', dataset:{ pi }, style:{ width: W+'px', height: H+'px' } });
+      // safe area guide
+      pgEl.append(h('div', { style:{position:'absolute',inset:marginPx+'px',border:'1px dashed oklch(0.7 0.02 60/.4)',pointerEvents:'none'} }));
+      if (z.pageNumbers && pi > 0) pgEl.append(h('div', { class:'pgnum', text: String(pi) }));
+      if (pi === 0) pgEl.append(h('div', { style:{position:'absolute',top:'8px',left:0,right:0,textAlign:'center',fontSize:'10px',color:'#999',pointerEvents:'none'}, text:'COVER · ' + z.cover }));
+      for (const it of page.items) pgEl.append(zineItemEl(z, page, it, pgEl));
+      pgEl.addEventListener('dragover', e => { e.preventDefault(); pgEl.classList.add('dragover'); });
+      pgEl.addEventListener('dragleave', () => pgEl.classList.remove('dragover'));
+      pgEl.addEventListener('drop', async e => {
+        e.preventDefault(); pgEl.classList.remove('dragover');
+        const fid = e.dataTransfer.getData('text/x-ha-file'); if (!fid || !fileById(fid)) return;
+        const r = pgEl.getBoundingClientRect();
+        const it = { id: uid(), fid, x: Math.max(0, e.clientX - r.left - 60), y: Math.max(0, e.clientY - r.top - 45), w: 120, ht: 90, rot: 0, spread: false };
+        page.items.push(it); await saveZine(z); render();
+      });
+      pgEl.addEventListener('click', e => { if (e.target === pgEl) { S.zineSel = null; $$('.zine-item').forEach(x=>x.classList.remove('zsel')); } });
+      spread.append(pgEl);
+    });
+    pagesWrap.append(h('div', { style:{textAlign:'center'} },
+      h('div', { class:'tiny', style:{margin:'0 0 4px'}, text: si === 0 ? 'Cover' : 'Pages ' + idxs.join(' – ') },
+        ), spread));
+  });
+  const controls = h('div', { class:'panel', style:{marginBottom:'12px',display:'flex',gap:'12px',flexWrap:'wrap',alignItems:'center'} },
+    h('span', { class:'tiny', text:'Bleed ' + z.bleed + 'mm · Margin ' + z.margin + 'mm · Gutter ' + z.gutter + 'mm' }),
+    h('button', { class:'btn small', text:'+ Text block', onclick: async () => {
+      const pg = z.pages[0]; pg.items.push({ id: uid(), text:'Double-click to edit this text', x: 30, y: 30, w: 180, ht: 60, rot: 0 });
+      await saveZine(z); render(); } }),
+    h('button', { class:'btn small', text:'Selected: span both pages', onclick: async () => {
+      const it = findZineItem(z, S.zineSel); if (!it) return toast('Select an item on a left page first.','warn');
+      it.it.spread = !it.it.spread; it.it.x = 0; it.it.w = W; await saveZine(z); render(); } }),
+    h('button', { class:'btn small', text:'Rotate 15°', onclick: async () => {
+      const it = findZineItem(z, S.zineSel); if (!it) return; it.it.rot = ((it.it.rot||0) + 15) % 360; await saveZine(z); render(); } }),
+    h('button', { class:'btn small danger', text:'Remove selected', onclick: async () => {
+      const it = findZineItem(z, S.zineSel); if (!it) return;
+      it.page.items = it.page.items.filter(x => x.id !== S.zineSel); S.zineSel = null; await saveZine(z); render(); } }));
+  ed.append(tray, h('div', {}, controls, pagesWrap));
+  m.append(ed);
+}
+function findZineItem(z, id) {
+  if (!id) return null;
+  for (const page of z.pages) { const it = page.items.find(x => x.id === id); if (it) return { page, it }; }
+  return null;
+}
+function zineItemEl(z, page, it, pgEl) {
+  const f = it.fid && fileById(it.fid);
+  const el = h('div', { class:'zine-item' + (S.zineSel === it.id ? ' zsel' : ''),
+    style:{ left: it.x+'px', top: it.y+'px', width: (it.spread ? it.w*2 : it.w)+'px', height: it.ht+'px', transform: it.rot ? 'rotate('+it.rot+'deg)' : '', zIndex: it.spread ? 1 : 2 } },
+    f ? h('img', { src: urlFor(f), alt:'' }) : h('div', { class:'ztext', text: it.text || '' }),
+    h('div', { class:'rz', 'aria-hidden':'true' }));
+  el.addEventListener('pointerdown', e => {
+    if (e.target.classList.contains('rz')) return startResize(e);
+    S.zineSel = it.id; $$('.zine-item').forEach(x=>x.classList.remove('zsel')); el.classList.add('zsel');
+    const sx = e.clientX - it.x, sy = e.clientY - it.y;
+    const move = ev => { it.x = Math.round((ev.clientX - sx)/4)*4; it.y = Math.round((ev.clientY - sy)/4)*4; // snap to 4px grid
+      el.style.left = it.x+'px'; el.style.top = it.y+'px'; };
+    const up = () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); saveZine(z); };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+    e.preventDefault();
+  });
+  function startResize(e) {
+    e.stopPropagation(); e.preventDefault();
+    const sw = it.w, sh = it.ht, sx = e.clientX, sy = e.clientY;
+    const move = ev => { it.w = Math.max(30, sw + ev.clientX - sx); it.ht = Math.max(24, sh + ev.clientY - sy);
+      el.style.width = (it.spread ? it.w*2 : it.w)+'px'; el.style.height = it.ht+'px'; };
+    const up = () => { document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', up); saveZine(z); };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', up);
+  }
+  if (!f) el.addEventListener('dblclick', () => {
+    const t = prompt('Edit text:', it.text || '');
+    if (t != null) { it.text = cleanText(t, 2000); saveZine(z); render(); }
+  });
+  return el;
+}
+function printZine(z) {
+  if (!Security.guard('export')) return;
+  const [wmm, hmm] = ZINE_FORMATS[z.format] || [148,210];
+  doPrint(area => {
+    z.pages.forEach((page, pi) => {
+      const scale = 1; // print at mm scale
+      const pg = h('div', { class:'zine-page', style:{ width: wmm+'mm', height: hmm+'mm', position:'relative', pageBreakAfter:'always', background:'#fff' } });
+      for (const it of page.items) {
+        const f = it.fid && fileById(it.fid);
+        pg.append(h('div', { style:{ position:'absolute', left:(it.x/ZPX)+'mm', top:(it.y/ZPX)+'mm',
+          width:((it.spread?it.w*2:it.w)/ZPX)+'mm', height:(it.ht/ZPX)+'mm', transform: it.rot?'rotate('+it.rot+'deg)':'', overflow:'hidden' } },
+          f ? h('img', { src: urlFor(f, true), style:{width:'100%',height:'100%',objectFit:'cover'} })
+            : h('div', { style:{fontFamily:'Georgia,serif',fontSize:'10pt',lineHeight:1.5}, text: it.text || '' })));
+      }
+      if (z.pageNumbers && pi > 0) pg.append(h('div', { style:{position:'absolute',bottom:'3mm',left:0,right:0,textAlign:'center',fontSize:'8pt',color:'#888'}, text:String(pi) }));
+      area.append(pg);
+    });
+  }, null, wmm+'mm ' + hmm+'mm');
+}
+
+/* ---------- Security tab ---------- */
+async function runSecurityCheck() {
+  const checks = [];
+  checks.push(['Content Security Policy present', !!document.querySelector('meta[http-equiv="Content-Security-Policy"]')]);
+  checks.push(['No external scripts loaded', document.scripts.length > 0 && [...document.scripts].every(s => !s.src)]);
+  checks.push(['IndexedDB reachable', !!DB.db]);
+  checks.push(['Web Crypto available', !!(crypto && crypto.subtle)]);
+  checks.push(['Kill switch standing by', !Security.lockdown]);
+  checks.push(['No suspicious content flagged recently', Security.suspiciousCount === 0]);
+  S.settings.lastSecurityCheck = Date.now();
+  await saveSettings();
+  return checks;
+}
+function renderSecurity(m) {
+  tabHead(m, 'Security', 'Local-first by design');
+  const lastBackup = S.settings.backupHistory[S.settings.backupHistory.length-1];
+  const statusPanel = h('div', { class:'panel' }, h('h2', { text:'Security status' }),
+    h('div', { class:'rowlist' },
+      srow(true, 'Local-first mode active — no server, no login, no tracking, no analytics'),
+      srow(S.settings.encryptionOn, 'Encryption: ' + (S.settings.encryptionOn ? (S.encKey ? 'set up & unlocked' : 'set up (locked)') : 'not set up (optional)')),
+      srow(!!lastBackup, 'Backup: ' + (lastBackup ? 'last on ' + fmtDate(lastBackup.t, true) : 'none yet')),
+      srow(!!S.settings.lastSecurityCheck, 'Last security check: ' + (S.settings.lastSecurityCheck ? fmtDate(S.settings.lastSecurityCheck, true) : 'never')),
+      srow(!Security.lockdown, 'Kill switch: ' + (Security.lockdown ? 'ENGAGED — Safe Mode' : 'standing by')),
+      srow(true, 'Rate limits: active on import, export, backup, email, rename, AI, zine and print')),
+    h('div', { style:{marginTop:'10px',display:'flex',gap:'8px',flexWrap:'wrap'} },
+      h('button', { class:'btn small primary', text:'Run security check', onclick: async () => {
+        const checks = await runSecurityCheck();
+        modal(h('div', {}, h('h2', { text:'Security check' }), h('div', { class:'rowlist' },
+          checks.map(([label, ok]) => srow(ok, label)))), { cls:'narrow' });
+      } })));
+  function srow(ok, label){ return h('div', { class:'rowitem' }, h('span', { class:'dot ' + (ok ? 'ok' : 'warn') }), h('span', { text: label })); }
+
+  const encPanel = h('div', { class:'panel' }, h('h2', { text:'Encryption' }),
+    h('p', { class:'muted', text:'Optional. Encrypts your exported metadata (notes, stories, people tags, indexes) with a passphrase using your browser’s built-in Web Crypto. Original files are only encrypted when you export an encrypted backup package.' }),
+    h('div', { style:{display:'flex',gap:'8px',flexWrap:'wrap'} },
+      !S.settings.encryptionOn ? h('button', { class:'btn', text:'🔐 Set a passphrase', onclick: async () => {
+        const p1 = await askPassphrase('Choose an encryption passphrase'); if (!p1) return;
+        const p2 = await askPassphrase('Type it once more to confirm');
+        if (p1 !== p2) return toast('Passphrases did not match.', 'warn');
+        await setupEncryption(p1); toast('Encryption is set up and unlocked.', 'ok'); render();
+      } }) : null,
+      S.settings.encryptionOn && !S.encKey ? h('button', { class:'btn', text:'🔓 Unlock with passphrase', onclick: async () => {
+        const p = await askPassphrase('Enter your passphrase');
+        if (p && await unlockEncryption(p)) { toast('Unlocked.', 'ok'); render(); } else toast('Wrong passphrase.', 'bad');
+      } }) : null,
+      S.settings.encryptionOn ? h('button', { class:'btn small ghost', text:'Turn encryption off', onclick: async () => {
+        S.settings.encryptionOn = false; S.settings.encSalt = null; S.settings.encCheck = null; S.encKey = null;
+        await saveSettings(); render(); toast('Encryption turned off. Nothing was deleted.', 'ok'); } }) : null),
+    h('p', { class:'tiny', text:'⚠ If the passphrase is forgotten, encrypted metadata and encrypted backups cannot be recovered. There is no reset or backdoor.' }));
+
+  const killPanel = h('div', { class:'panel' }, h('h2', { text:'Kill switch' }),
+    Security.lockdown
+      ? h('div', {}, h('p', { text:'Safe Mode is ENGAGED. Imports, exports, email and AI actions are paused. Your files are completely untouched.' }),
+          h('p', { class:'muted', text:'To reset: first export a metadata backup (kept enabled for this purpose), then clear Safe Mode.' }),
+          h('div', { style:{display:'flex',gap:'8px',flexWrap:'wrap'} },
+            h('button', { class:'btn', text:'⬇ Export metadata backup (JSON)', onclick:() => {
+              download(new Blob([JSON.stringify(metadataSnapshot(), null, 2)], { type:'application/json' }), `home-archive-safemode-backup-${stamp()}.json`);
+              S.settings._safeModeBackupDone = true; toast('Backup exported — you can now reset Safe Mode.', 'ok'); render(); } }),
+            h('button', { class:'btn primary', disabled: !S.settings._safeModeBackupDone, text:'Reset Safe Mode', onclick:() => Security.reset() })))
+      : h('p', { class:'muted', text:'Standing by. If the app detects unsafe imports, suspicious script content or repeated errors, it pauses risky actions automatically. It never deletes your files. You can also engage it yourself:' }),
+    !Security.lockdown ? h('button', { class:'btn danger', text:'Engage Safe Mode now', onclick:() => Security.trigger('Engaged manually by user') }) : null);
+
+  const promisePanel = h('div', { class:'panel' }, h('h2', { text:'Our promises' }),
+    h('ul', { style:{margin:0,paddingLeft:'18px',fontSize:'13.5px',color:'var(--ink-soft)'} },
+      ...['Your original files are never edited, compressed, deleted, overwritten or degraded.',
+        'Nothing is uploaded anywhere unless you clearly choose that action.',
+        'All changes live as metadata only (XML / JSON / local app state).',
+        'Location is only read from file metadata — never from live tracking. This app never asks the browser for your position.',
+        'Filenames, captions, notes and imported XML/JSON are sanitised; executable and active files are rejected at import.',
+        'PDF previews run in a sandbox with scripts disabled.'].map(t => h('li', { text: t }))));
+  m.append(h('div', { class:'grid2' }, statusPanel, encPanel, killPanel, promisePanel));
+}
+
+/* ---------- Settings (with help, privacy, changelog) ---------- */
+function renderSettings(m) {
+  tabHead(m, 'Settings', APP.name + ' · v' + APP.version);
+  const nameIn = h('input', { type:'text', value: S.settings.archiveName, style:{width:'100%'} });
+  nameIn.addEventListener('change', async () => { S.settings.archiveName = cleanText(nameIn.value, 120) || 'Our Family Archive'; await saveSettings(); renderSidebar(); });
+  const bugIn = h('input', { type:'email', value: S.settings.bugEmail, style:{width:'100%'} });
+  bugIn.addEventListener('change', async () => { S.settings.bugEmail = cleanText(bugIn.value, 200); await saveSettings(); });
+  const aiChk = h('input', { type:'checkbox', id:'aichk', checked: S.settings.aiEnabled });
+  const aiIn = h('input', { type:'text', value: S.settings.aiEndpoint, placeholder:'http://localhost:11434 (a model on your own machine)', style:{width:'100%'} });
+  aiChk.addEventListener('change', async () => { S.settings.aiEnabled = aiChk.checked; await saveSettings(); });
+  aiIn.addEventListener('change', async () => { S.settings.aiEndpoint = cleanText(aiIn.value, 300); await saveSettings(); });
+
+  m.append(h('div', { class:'grid2' },
+    h('div', { class:'panel' }, h('h2', { text:'Archive' }),
+      h('label', { class:'f', text:'Archive name' }), nameIn,
+      h('label', { class:'f', text:'Theme' }),
+      h('div', { style:{display:'flex',gap:'8px'} },
+        h('button', { class:'btn small' + (S.settings.theme==='light'?' primary':''), text:'☀ Light', onclick:() => setTheme('light') }),
+        h('button', { class:'btn small' + (S.settings.theme==='dark'?' primary':''), text:'🌙 Dark', onclick:() => setTheme('dark') })),
+      h('label', { class:'f', text:'Bug report email' }), bugIn,
+      h('div', { style:{marginTop:'12px'} }, h('button', { class:'btn needs-safe', text:'🐞 Report a Bug', onclick: bugReportModal }))),
+    h('div', { class:'panel' }, h('h2', { text:'AI (opt-in, off by default)' }),
+      h('p', { class:'muted', text:'Nothing is ever sent to any AI service by default. If you run a model on your own computer, you can point the app at it — the AI buttons (Identify People, Detect Documents, Detect Places, Group Similar Photos, Suggest Memory Titles) then become live hooks.' }),
+      h('label', { class:'f', style:{display:'flex',gap:'8px',alignItems:'center'} }, aiChk, h('label', { for:'aichk', text:'Enable local AI hooks' })),
+      h('label', { class:'f', text:'Local endpoint' }), aiIn,
+      h('div', { style:{display:'flex',gap:'6px',flexWrap:'wrap',marginTop:'10px'} },
+        ...['Identify People','Detect Documents','Detect Places','Group Similar Photos','Suggest Memory Titles'].map(a =>
+          h('button', { class:'btn small needs-safe', text:'✨ ' + a, onclick:() => aiAction(a) })))),
+    h('div', { class:'panel', style:{gridColumn:'1/-1'} }, h('h2', { text:'Help, privacy & about' }),
+      h('details', { class:'acc' }, h('summary', { text:'❓ Help — how to use Home Archive' }),
+        h('p', { text:'Import: drag files anywhere, or use the Import button. Photos, videos, audio, PDFs, scans, letters, drawings, receipts and text records are all welcome. Executable or active files are rejected for safety.' }),
+        h('p', { text:'Organise: dates come from photo EXIF metadata (with the file’s modified date as fallback). Correct any date from a file’s detail view — corrections are metadata only. Tag people, name locations, add files to collections, and weave files into Memories with a written back story.' }),
+        h('p', { text:'Select: use the Select button (or shift-click) in Photos/Documents to select several files, then tag, collect, rename, print or email them together.' }),
+        h('p', { text:'Preserve: export XML or JSON backups from the Backup tab. To sync between your computer and phone, import the same files on the other device and merge a backup — tags and stories re-attach by filename and size.' }),
+        h('p', { text:'Print & make books: the Print tab covers photos, contact sheets, timelines, calendars and memories. The Zines & Photobooks studio lets you drag photos and text onto pages, span a photo across two facing pages, and print or save as PDF.' }),
+        h('p', {}, 'Keyboard: ', h('kbd', { text:'Esc' }), ' closes dialogs; ', h('kbd', { text:'Enter' }), ' opens focused cards; ', h('kbd', { text:'Shift+click' }), ' selects.')),
+      h('details', { class:'acc' }, h('summary', { text:'🔏 Privacy' }),
+        h('p', { text:'Home Archive is local-first: there is no server, no account, no login, no analytics, no tracking, and no data collection of any kind. Your files and metadata live in this browser on this device.' }),
+        h('p', { text:'Nothing leaves this device unless you explicitly export a file or open an email. Location is only ever read from metadata already inside your files; the app never requests your live position. AI features are off by default and only ever talk to an endpoint you configure yourself.' })),
+      h('details', { class:'acc' }, h('summary', { text:'🛡 Security model' }),
+        h('p', { text:'A Content Security Policy inside the file blocks external scripts and plugins. All user text is rendered with safe DOM methods — never as HTML. Imported files are validated and active content is rejected. Imported XML/JSON is parsed defensively and sanitised. PDFs preview inside a script-disabled sandbox. Heavy actions are rate-limited, and a kill switch pauses risky actions if anything looks wrong — without ever touching your files.' })),
+      h('details', { class:'acc' }, h('summary', { text:'📜 Changelog' }),
+        h('p', { text:'v1.0.0 — First release. Import & metadata reading (EXIF dates, camera, GPS), fast preview grid with lazy loading, Dashboard with archive health, Timeline, Calendar (day/month/year/timeline/On This Day), People, Locations, Collections, Memories with back stories, search, bulk rename with presets saved to XML, XML/JSON export & merge import, optional encryption (Web Crypto), backups & email via mailto, bug reports, printing (photos, contact sheets, timeline, calendar, memories, collections), Zine & Photobook studio with drag-and-drop and double-page spreads, dark/light mode, rate limiting, kill switch, mobile layout.' })),
+      h('p', { class:'tiny' }, APP.name + ' v' + APP.version + ' · made with care by ',
+        h('a', { href:'https://storitellah.com', target:'_blank', rel:'noopener noreferrer', text:'Storitellah' })))));
+}
+function setTheme(t) {
+  S.settings.theme = t;
+  document.documentElement.dataset.theme = t;
+  saveSettings(); render();
+}
+
+/* ---------- Boot ---------- */
+async function boot() {
+  try {
+    await DB.open();
+    const st = await DB.kvGet('settings');
+    if (st && typeof st === 'object') Object.assign(S.settings, st);
+    document.documentElement.dataset.theme = S.settings.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    S.files = await DB.all('files') || [];
+    S.people = await DB.all('people') || [];
+    S.memories = await DB.all('memories') || [];
+    S.zines = await DB.all('zines') || [];
+    await Security.init();
+  } catch (e) {
+    toast('Storage could not be opened (private browsing?). The app will work, but nothing will persist.', 'warn', 9000);
+    DB.put = DB.del = async () => {}; DB.all = async () => []; DB.kvSet = async () => {}; DB.get = async () => undefined;
+    await Security.init().catch(()=>{});
+  }
+  // Wire chrome
+  $('#themetoggle').addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+  $('#navtoggle').addEventListener('click', () => document.body.classList.toggle('navopen'));
+  $('#importbtn').addEventListener('click', () => $('#fileinput').click());
+  $('#fileinput').addEventListener('change', e => { importFiles(e.target.files); e.target.value = ''; });
+  let searchT;
+  $('#search').addEventListener('input', e => {
+    clearTimeout(searchT);
+    searchT = setTimeout(() => { S.query = cleanText(e.target.value, 200).trim();
+      if (S.query && !['photos','documents','timeline'].includes(S.tab)) S.tab = 'photos';
+      render(); }, 250);
+  });
+  // Global drag & drop import
+  let dragDepth = 0;
+  document.addEventListener('dragenter', e => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) { dragDepth++; document.body.classList.add('dragging'); } });
+  document.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; document.body.classList.remove('dragging'); } });
+  document.addEventListener('dragover', e => { if ([...(e.dataTransfer||{types:[]}).types].includes('Files')) e.preventDefault(); });
+  document.addEventListener('drop', e => {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) { e.preventDefault(); importFiles(e.dataTransfer.files); }
+    dragDepth = 0; document.body.classList.remove('dragging');
+  });
+  render();
+}
+boot();
+</script>
+</body>
+</html>
+
